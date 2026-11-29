@@ -1,0 +1,31 @@
+\section{Servicios y comunicaciones}
+\noindent Equipo MPZ — Aporte de Steven Fernando Pozo Castillo. Diseño basado en la E1 del Sistema de gestión de pre-sustentaciones. Las rutas REST son propuestas para el taller. El RPC \texttt{ConsultarSolicitud} ya existe en el esqueleto de E1.
+
+\begingroup
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{longtable}{@{}p{.17\linewidth}p{.20\linewidth}p{.21\linewidth}p{.24\linewidth}p{.10\linewidth}@{}}
+\hline
+Servicio & Responsabilidad & Datos propios & API o eventos principales & HU \\ \hline
+\endhead
+Usuarios & Autenticar usuarios y emitir JWT. & Cuentas, credenciales protegidas y roles. & \texttt{POST /auth/login}. & 01 (apoyo) \\
+Cronograma & Organizar las predefensas y asignar responsables. & Fecha, sala, tutor, tribunal y bitácora de cambios. & \texttt{PUT /asignaciones/\{id\}}. Publica \texttt{FechaAsignada}, consume \texttt{EstadoCambiado}. & 06 \\
+Solicitudes y documentos & Gestionar el expediente, su estado y sus archivos. & Solicitud, estado, versiones, porcentaje URKUND y referencias a PDF en MinIO. & \texttt{POST /solicitudes}, \texttt{GET /solicitudes}, \texttt{POST /documentos}, \texttt{GET /reportes}. RPC \texttt{ConsultarSolicitud}. Publica \texttt{EstadoCambiado}. & 01--05, 07, 10, 12 \\
+Evaluación y actas & Registrar evaluaciones y formalizar el resultado. & Rúbricas, notas, observaciones, bitácora y actas. & \texttt{POST /evaluaciones}, \texttt{POST /actas}. Publica \texttt{ActaFirmada}. & 08, 09 \\
+Notificaciones & Avisar sobre cambios del trámite. & Avisos, estado del envío e intentos. & Consume \texttt{EstadoCambiado}, \texttt{FechaAsignada} y \texttt{ActaFirmada}. & 11 \\ \hline
+\end{longtable}
+\endgroup
+
+Cada servicio tiene una base PostgreSQL propia. Para HU-07, Solicitudes verifica el acceso al expediente con la asignación recibida de Cronograma. La HU-12 se propone en Solicitudes porque el reporte cuenta expedientes por periodo y estado, datos del mismo servicio. Para HU-09, Evaluación genera el acta solo con las tres evaluaciones vigentes y conserva las notas y el acta según RNF-04.
+
+\subsection{Conexiones para el diagrama C4}
+\begin{itemize}
+\item Web Angular (navegador de escritorio y móvil) $\to$ API Gateway: REST/HTTPS síncrono. Una entrada para ambos dispositivos (RNF-03). El gateway enruta, valida JWT en rutas protegidas y limita solicitudes (RNF-05 y RNF-06).
+\item Gateway $\to$ Usuarios, Cronograma, Solicitudes, Evaluación y Notificaciones: REST síncrono para responder a operaciones interactivas. Cada servicio aplica sus permisos sobre los datos (RNF-06).
+\item Evaluación $\to$ Solicitudes: gRPC síncrono, \texttt{ConsultarSolicitud}. La rúbrica requiere confirmar el estado y los documentos vigentes. Ante un fallo se interrumpe la apertura de la rúbrica y se conserva el procedimiento de contingencia de E1 (RNF-02).
+\item Cronograma $\to$ RabbitMQ $\to$ Solicitudes, Evaluación y Notificaciones: \texttt{FechaAsignada}, asíncrono. Solicitudes $\to$ RabbitMQ $\to$ Cronograma y Notificaciones: \texttt{EstadoCambiado}, asíncrono. Evaluación $\to$ RabbitMQ $\to$ Notificaciones: \texttt{ActaFirmada}, asíncrono. AMQP permite actualizar consumidores y reintentar sin bloquear el trámite (RNF-02). Como propuesta de implementación, procesar por ID de evento y descartar versiones antiguas de asignaciones.
+\item Cada servicio $\to$ su PostgreSQL: JDBC síncrono. Solicitudes $\to$ MinIO: API S3 síncrona. Se confirma la entrega después de guardar el archivo de hasta 20 MB y asociarlo con su versión (RNF-01).
+\item Notificaciones $\to$ web: avisos asíncronos por STOMP/WebSocket a través de la entrada del gateway. Notificaciones $\to$ correo: SMTP desde un proceso asíncrono con reintentos. El correo identifica la solicitud sin adjuntar documentos ni incluir calificaciones (HU-11 y RNF-06).
+\end{itemize}
+
+\noindent Fuentes de E1: Requisitos (sección 05), Arquitectura C4 (sección 07), Comunicación (sección 08) y contrato \texttt{solicitudes.proto}.

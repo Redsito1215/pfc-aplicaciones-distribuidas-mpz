@@ -1,0 +1,522 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net" version="24.7.17" type="device">
+  <diagram id="page-0" name="00 · Contexto de contenedores para las vistas C3">
+    <mxGraphModel dx="1440" dy="960" grid="1" page="1" pageWidth="1440" pageHeight="960">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="00 · Contexto de contenedores para las vistas C3&#10;Propuesta MPZ basada en E1 autorizada: reyshadow0/isr701-pfc. No sustituye sus C1/C2 originales." style="rounded=1;whiteSpace=wrap;html=0;fillColor=#F1F3F5;strokeColor=#526071;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="30" y="15" width="1380" height="65" />
+        </mxCell>
+        <mxCell id="web" value="Cliente web / móvil&#10;Angular en navegador; RNF-03" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#F1F3F5;strokeColor=#526071;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="55" y="105" width="300" height="75" />
+        </mxCell>
+        <mxCell id="gateway" value="API Gateway · única entrada&#10;Enrutamiento + JWT + rate limit&#10;Spring Cloud Gateway; RNF-05/06" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#E5F1FA;strokeColor=#176299;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="500" y="105" width="440" height="90" />
+        </mxCell>
+        <mxCell id="s0" value="Usuarios&#10;Cuentas y roles&#10;Spring Boot · despliegue independiente" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#E5F1FA;strokeColor=#176299;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="35" y="320" width="250" height="100" />
+        </mxCell>
+        <mxCell id="d0" value="PostgreSQL propio&#10;Solo el servicio propietario accede" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#EEE8F7;strokeColor=#7651A5;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="35" y="495" width="250" height="70" />
+        </mxCell>
+        <mxCell id="s1" value="Cronograma&#10;Asignaciones y agenda&#10;Spring Boot · despliegue independiente" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#E5F1FA;strokeColor=#176299;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="315" y="320" width="250" height="100" />
+        </mxCell>
+        <mxCell id="d1" value="PostgreSQL propio&#10;Solo el servicio propietario accede" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#EEE8F7;strokeColor=#7651A5;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="315" y="495" width="250" height="70" />
+        </mxCell>
+        <mxCell id="s2" value="Solicitudes y documentos&#10;Expediente y archivos&#10;Spring Boot · despliegue independiente" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#E5F1FA;strokeColor=#176299;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="595" y="320" width="250" height="100" />
+        </mxCell>
+        <mxCell id="d2" value="PostgreSQL propio&#10;Solo el servicio propietario accede" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#EEE8F7;strokeColor=#7651A5;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="595" y="495" width="250" height="70" />
+        </mxCell>
+        <mxCell id="s3" value="Evaluación y actas&#10;Calificaciones y actas&#10;Spring Boot · despliegue independiente" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#E5F1FA;strokeColor=#176299;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="875" y="320" width="250" height="100" />
+        </mxCell>
+        <mxCell id="d3" value="PostgreSQL propio&#10;Solo el servicio propietario accede" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#EEE8F7;strokeColor=#7651A5;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="875" y="495" width="250" height="70" />
+        </mxCell>
+        <mxCell id="s4" value="Notificaciones&#10;Entrega de avisos&#10;Spring Boot · despliegue independiente" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#E5F1FA;strokeColor=#176299;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1155" y="320" width="250" height="100" />
+        </mxCell>
+        <mxCell id="d4" value="PostgreSQL propio&#10;Solo el servicio propietario accede" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#EEE8F7;strokeColor=#7651A5;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1155" y="495" width="250" height="70" />
+        </mxCell>
+        <mxCell id="bus" value="RabbitMQ · intercambio y colas durables&#10;FechaAsignada: Cronograma -&gt; Solicitudes / Evaluación / Notificaciones&#10;EstadoCambiado: Solicitudes -&gt; Cronograma / Notificaciones&#10;ActaFirmada: Evaluación -&gt; Notificaciones" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#FFF0D9;strokeColor=#B97517;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="90" y="650" width="900" height="120" />
+        </mxCell>
+        <mxCell id="minio" value="MinIO · objetos del expediente&#10;Solo Solicitudes gestiona sus PDF&#10;Sin acceso directo desde clientes" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#EEE8F7;strokeColor=#7651A5;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1060" y="650" width="300" height="100" />
+        </mxCell>
+        <mxCell id="notes" value="Canales internos y salidas&#10;Evaluación -&gt; Solicitudes: gRPC síncrono (ConsultarSolicitud)&#10;Servicios -&gt; RabbitMQ -&gt; consumidores: AMQP asíncrono&#10;Solicitudes -&gt; MinIO: API S3 síncrona&#10;Notificaciones -&gt; gateway -&gt; web: STOMP/WSS asíncrono&#10;Notificaciones -&gt; proveedor de correo: SMTP/TLS en worker" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#F1F3F5;strokeColor=#526071;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="90" y="800" width="1270" height="95" />
+        </mxCell>
+        <mxCell id="edge0" value="REST/HTTPS · síncrono" source="web" target="gateway" parent="1" edge="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;fontSize=12;labelBackgroundColor=#FFFFFF;strokeColor=#526071;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge1" value="REST · síncrono" source="gateway" target="s0" parent="1" edge="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;fontSize=12;labelBackgroundColor=#FFFFFF;strokeColor=#526071;">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="720" y="255" />
+              <mxPoint x="160" y="255" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge2" value="JDBC · síncrono" source="s0" target="d0" parent="1" edge="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;fontSize=12;labelBackgroundColor=#FFFFFF;strokeColor=#526071;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge3" value="REST · síncrono" source="gateway" target="s1" parent="1" edge="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;fontSize=12;labelBackgroundColor=#FFFFFF;strokeColor=#526071;">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="720" y="255" />
+              <mxPoint x="440" y="255" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge4" value="JDBC · síncrono" source="s1" target="d1" parent="1" edge="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;fontSize=12;labelBackgroundColor=#FFFFFF;strokeColor=#526071;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge5" value="REST · síncrono" source="gateway" target="s2" parent="1" edge="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;fontSize=12;labelBackgroundColor=#FFFFFF;strokeColor=#526071;">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="720" y="255" />
+              <mxPoint x="720" y="255" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge6" value="JDBC · síncrono" source="s2" target="d2" parent="1" edge="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;fontSize=12;labelBackgroundColor=#FFFFFF;strokeColor=#526071;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge7" value="REST · síncrono" source="gateway" target="s3" parent="1" edge="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;fontSize=12;labelBackgroundColor=#FFFFFF;strokeColor=#526071;">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="720" y="255" />
+              <mxPoint x="1000" y="255" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge8" value="JDBC · síncrono" source="s3" target="d3" parent="1" edge="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;fontSize=12;labelBackgroundColor=#FFFFFF;strokeColor=#526071;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge9" value="REST · síncrono" source="gateway" target="s4" parent="1" edge="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;fontSize=12;labelBackgroundColor=#FFFFFF;strokeColor=#526071;">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="720" y="255" />
+              <mxPoint x="1280" y="255" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge10" value="JDBC · síncrono" source="s4" target="d4" parent="1" edge="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;fontSize=12;labelBackgroundColor=#FFFFFF;strokeColor=#526071;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="page-1" name="01 · C3: Usuarios">
+    <mxGraphModel dx="1440" dy="960" grid="1" page="1" pageWidth="1440" pageHeight="960">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="01 · C3: Usuarios&#10;Responsabilidad: Cuentas y roles. Componentes propuestos; servicios externos fuera del límite." style="rounded=1;whiteSpace=wrap;html=0;fillColor=#F1F3F5;strokeColor=#526071;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="30" y="15" width="1380" height="65" />
+        </mxCell>
+        <mxCell id="boundary" value="Contenedor: Usuarios · Spring Boot&#10;Cada servicio se despliega por separado; su base no se comparte" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#FFFFFF;strokeColor=#8092A3;fontSize=14;dashed=1;verticalAlign=top;align=left;spacing=12;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="210" y="160" width="1000" height="440" />
+        </mxCell>
+        <mxCell id="gateway" value="API Gateway&#10;REST interno · JWT validado; el servicio autoriza" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#F1F3F5;strokeColor=#526071;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="430" y="90" width="590" height="55" />
+        </mxCell>
+        <mxCell id="api" value="Controlador de autenticación&#10;POST /auth/login; valida entrada" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#E5F1FA;strokeColor=#176299;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="250" y="220" width="240" height="100" />
+        </mxCell>
+        <mxCell id="auth" value="Servicio de identidad&#10;Valida credenciales; roles; emite JWT" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#E5F1FA;strokeColor=#176299;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="590" y="220" width="240" height="100" />
+        </mxCell>
+        <mxCell id="repo" value="Repositorio de cuentas&#10;Hash de contraseñas; consultas propias" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#E5F1FA;strokeColor=#176299;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="930" y="220" width="240" height="100" />
+        </mxCell>
+        <mxCell id="db" value="PostgreSQL · Usuarios&#10;Credencial y datos exclusivos del servicio" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#EEE8F7;strokeColor=#7651A5;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="930" y="760" width="300" height="75" />
+        </mxCell>
+        <mxCell id="edge0" value="REST · síncrono" source="gateway" target="api" parent="1" edge="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;fontSize=12;labelBackgroundColor=#FFFFFF;strokeColor=#526071;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge1" value="Llamada local · síncrona" source="api" target="auth" parent="1" edge="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;fontSize=12;labelBackgroundColor=#FFFFFF;strokeColor=#526071;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge2" value="Llamada local · síncrona" source="auth" target="repo" parent="1" edge="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;fontSize=12;labelBackgroundColor=#FFFFFF;strokeColor=#526071;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge3" value="JDBC · síncrono" source="repo" target="db" parent="1" edge="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;fontSize=12;labelBackgroundColor=#FFFFFF;strokeColor=#526071;">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="1200" y="355" />
+              <mxPoint x="1240" y="355" />
+              <mxPoint x="1240" y="720" />
+              <mxPoint x="1080" y="720" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="page-2" name="02 · C3: Cronograma">
+    <mxGraphModel dx="1440" dy="960" grid="1" page="1" pageWidth="1440" pageHeight="960">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="02 · C3: Cronograma&#10;Responsabilidad: Asignaciones y agenda. Componentes propuestos; servicios externos fuera del límite." style="rounded=1;whiteSpace=wrap;html=0;fillColor=#F1F3F5;strokeColor=#526071;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="30" y="15" width="1380" height="65" />
+        </mxCell>
+        <mxCell id="boundary" value="Contenedor: Cronograma · Spring Boot&#10;Cada servicio se despliega por separado; su base no se comparte" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#FFFFFF;strokeColor=#8092A3;fontSize=14;dashed=1;verticalAlign=top;align=left;spacing=12;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="210" y="160" width="1000" height="440" />
+        </mxCell>
+        <mxCell id="gateway" value="API Gateway&#10;REST interno · JWT validado; el servicio autoriza" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#F1F3F5;strokeColor=#526071;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="430" y="90" width="590" height="55" />
+        </mxCell>
+        <mxCell id="api" value="Controlador de asignaciones&#10;PUT /asignaciones/{id}" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#E5F1FA;strokeColor=#176299;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="250" y="220" width="240" height="100" />
+        </mxCell>
+        <mxCell id="domain" value="Gestor de cronograma&#10;Exige presidente y dos miembros; audita cambios" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#E5F1FA;strokeColor=#176299;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="590" y="220" width="240" height="100" />
+        </mxCell>
+        <mxCell id="repo" value="Repositorio de agenda&#10;Asignación, fecha, sala, versión, auditoría" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#E5F1FA;strokeColor=#176299;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="930" y="220" width="240" height="100" />
+        </mxCell>
+        <mxCell id="events" value="Adaptador de eventos&#10;Publica FechaAsignada; consume EstadoCambiado" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#E5F1FA;strokeColor=#176299;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="250" y="495" width="240" height="100" />
+        </mxCell>
+        <mxCell id="db" value="PostgreSQL · Cronograma&#10;Credencial y datos exclusivos del servicio" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#EEE8F7;strokeColor=#7651A5;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="930" y="760" width="300" height="75" />
+        </mxCell>
+        <mxCell id="bus" value="RabbitMQ&#10;Colas durables; ACK; reintento y DLQ" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#FFF0D9;strokeColor=#B97517;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="30" y="760" width="340" height="75" />
+        </mxCell>
+        <mxCell id="outbox" value="Outbox / inbox en BD propia&#10;Propuesta: mismo commit que dato de negocio;&#10;relay confirma broker; deduplicar event_id" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#F1F3F5;strokeColor=#526071;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="430" y="760" width="420" height="90" />
+        </mxCell>
+        <mxCell id="edge0" value="REST · síncrono" source="gateway" target="api" parent="1" edge="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;fontSize=12;labelBackgroundColor=#FFFFFF;strokeColor=#526071;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge1" value="Llamada local · síncrona" source="api" target="domain" parent="1" edge="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;fontSize=12;labelBackgroundColor=#FFFFFF;strokeColor=#526071;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge2" value="Llamada local · síncrona" source="domain" target="repo" parent="1" edge="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;fontSize=12;labelBackgroundColor=#FFFFFF;strokeColor=#526071;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge3" value="JDBC · síncrono" source="repo" target="db" parent="1" edge="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;fontSize=12;labelBackgroundColor=#FFFFFF;strokeColor=#526071;">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="1200" y="355" />
+              <mxPoint x="1240" y="355" />
+              <mxPoint x="1240" y="720" />
+              <mxPoint x="1080" y="720" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge4" value="Llamada local · síncrona" source="events" target="domain" parent="1" edge="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;fontSize=12;labelBackgroundColor=#FFFFFF;strokeColor=#526071;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge5" value="Evento local a outbox · transacción" source="domain" target="events" parent="1" edge="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;fontSize=12;labelBackgroundColor=#FFFFFF;strokeColor=#526071;">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="710" y="385" />
+              <mxPoint x="370" y="385" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge6" value="AMQP · asíncrono" source="events" target="bus" parent="1" edge="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;fontSize=12;labelBackgroundColor=#FFFFFF;dashed=1;strokeColor=#B97517;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge7" value="AMQP · asíncrono" source="bus" target="events" parent="1" edge="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;fontSize=12;labelBackgroundColor=#FFFFFF;dashed=1;strokeColor=#B97517;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="page-3" name="03 · C3: Solicitudes y documentos">
+    <mxGraphModel dx="1440" dy="960" grid="1" page="1" pageWidth="1440" pageHeight="960">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="03 · C3: Solicitudes y documentos&#10;Responsabilidad: Expediente y archivos. Componentes propuestos; servicios externos fuera del límite." style="rounded=1;whiteSpace=wrap;html=0;fillColor=#F1F3F5;strokeColor=#526071;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="30" y="15" width="1380" height="65" />
+        </mxCell>
+        <mxCell id="boundary" value="Contenedor: Solicitudes y documentos · Spring Boot&#10;Cada servicio se despliega por separado; su base no se comparte" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#FFFFFF;strokeColor=#8092A3;fontSize=14;dashed=1;verticalAlign=top;align=left;spacing=12;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="210" y="160" width="1000" height="440" />
+        </mxCell>
+        <mxCell id="gateway" value="API Gateway&#10;REST interno · JWT validado; el servicio autoriza" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#F1F3F5;strokeColor=#526071;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="430" y="90" width="590" height="55" />
+        </mxCell>
+        <mxCell id="api" value="Controlador de expediente&#10;POST/GET /solicitudes; POST /documentos; GET /reportes" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#E5F1FA;strokeColor=#176299;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="250" y="220" width="240" height="100" />
+        </mxCell>
+        <mxCell id="domain" value="Gestor de expediente&#10;Versiones; estado; URKUND; permisos" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#E5F1FA;strokeColor=#176299;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="590" y="220" width="240" height="100" />
+        </mxCell>
+        <mxCell id="repo" value="Repositorio de solicitudes&#10;Expediente; metadatos; asignación proyectada" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#E5F1FA;strokeColor=#176299;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="930" y="220" width="240" height="100" />
+        </mxCell>
+        <mxCell id="events" value="Adaptador de eventos&#10;Publica EstadoCambiado; consume FechaAsignada" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#E5F1FA;strokeColor=#176299;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="250" y="495" width="240" height="100" />
+        </mxCell>
+        <mxCell id="rpc" value="Servidor gRPC&#10;ConsultarSolicitud; contrato E1" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#E5F1FA;strokeColor=#176299;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="590" y="495" width="240" height="100" />
+        </mxCell>
+        <mxCell id="files" value="Adaptador de archivos&#10;Valida PDF &lt;= 20 MB; objetos privados" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#E5F1FA;strokeColor=#176299;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="930" y="495" width="240" height="100" />
+        </mxCell>
+        <mxCell id="db" value="PostgreSQL · Solicitudes y documentos&#10;Credencial y datos exclusivos del servicio" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#EEE8F7;strokeColor=#7651A5;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="930" y="760" width="300" height="75" />
+        </mxCell>
+        <mxCell id="bus" value="RabbitMQ&#10;Colas durables; ACK; reintento y DLQ" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#FFF0D9;strokeColor=#B97517;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="30" y="760" width="340" height="75" />
+        </mxCell>
+        <mxCell id="outbox" value="Outbox / inbox en BD propia&#10;Propuesta: mismo commit que dato de negocio;&#10;relay confirma broker; deduplicar event_id" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#F1F3F5;strokeColor=#526071;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="430" y="760" width="420" height="90" />
+        </mxCell>
+        <mxCell id="cronograma" value="Cronograma externo&#10;Validar asignación vigente&#10;gRPC propuesto en ADR-004" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#F1F3F5;strokeColor=#526071;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="25" y="350" width="170" height="110" />
+        </mxCell>
+        <mxCell id="evaluation" value="Evaluación (cliente externo)&#10;ConsultarSolicitud · plazo 5 s" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#F1F3F5;strokeColor=#526071;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="430" y="630" width="330" height="55" />
+        </mxCell>
+        <mxCell id="minio" value="MinIO · bucket privado&#10;Solo Solicitudes administra este almacén" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#EEE8F7;strokeColor=#7651A5;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="930" y="620" width="300" height="60" />
+        </mxCell>
+        <mxCell id="edge0" value="REST · síncrono" source="gateway" target="api" parent="1" edge="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;fontSize=12;labelBackgroundColor=#FFFFFF;strokeColor=#526071;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge1" value="Llamada local · síncrona" source="api" target="domain" parent="1" edge="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;fontSize=12;labelBackgroundColor=#FFFFFF;strokeColor=#526071;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge2" value="Llamada local · síncrona" source="domain" target="repo" parent="1" edge="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;fontSize=12;labelBackgroundColor=#FFFFFF;strokeColor=#526071;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge3" value="JDBC · síncrono" source="repo" target="db" parent="1" edge="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;fontSize=12;labelBackgroundColor=#FFFFFF;strokeColor=#526071;">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="1200" y="355" />
+              <mxPoint x="1240" y="355" />
+              <mxPoint x="1240" y="720" />
+              <mxPoint x="1080" y="720" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge4" value="Llamada local · síncrona" source="events" target="domain" parent="1" edge="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;fontSize=12;labelBackgroundColor=#FFFFFF;strokeColor=#526071;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge5" value="Evento local a outbox · transacción" source="domain" target="events" parent="1" edge="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;fontSize=12;labelBackgroundColor=#FFFFFF;strokeColor=#526071;">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="710" y="385" />
+              <mxPoint x="370" y="385" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge6" value="AMQP · asíncrono" source="events" target="bus" parent="1" edge="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;fontSize=12;labelBackgroundColor=#FFFFFF;dashed=1;strokeColor=#B97517;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge7" value="AMQP · asíncrono" source="bus" target="events" parent="1" edge="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;fontSize=12;labelBackgroundColor=#FFFFFF;dashed=1;strokeColor=#B97517;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge8" value="gRPC · síncrono; acceso vigente" source="domain" target="cronograma" parent="1" edge="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;fontSize=12;labelBackgroundColor=#FFFFFF;strokeColor=#526071;">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="710" y="370" />
+              <mxPoint x="110" y="370" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge9" value="Llamada local · síncrona" source="rpc" target="domain" parent="1" edge="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;fontSize=12;labelBackgroundColor=#FFFFFF;strokeColor=#526071;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge10" value="gRPC · síncrono" source="evaluation" target="rpc" parent="1" edge="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;fontSize=12;labelBackgroundColor=#FFFFFF;strokeColor=#526071;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge11" value="Llamada local · síncrona" source="domain" target="files" parent="1" edge="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;fontSize=12;labelBackgroundColor=#FFFFFF;strokeColor=#526071;">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="710" y="410" />
+              <mxPoint x="1050" y="410" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge12" value="API S3 · síncrona" source="files" target="minio" parent="1" edge="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;fontSize=12;labelBackgroundColor=#FFFFFF;strokeColor=#526071;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="page-4" name="04 · C3: Evaluación y actas">
+    <mxGraphModel dx="1440" dy="960" grid="1" page="1" pageWidth="1440" pageHeight="960">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="04 · C3: Evaluación y actas&#10;Responsabilidad: Calificaciones y actas. Componentes propuestos; servicios externos fuera del límite." style="rounded=1;whiteSpace=wrap;html=0;fillColor=#F1F3F5;strokeColor=#526071;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="30" y="15" width="1380" height="65" />
+        </mxCell>
+        <mxCell id="boundary" value="Contenedor: Evaluación y actas · Spring Boot&#10;Cada servicio se despliega por separado; su base no se comparte" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#FFFFFF;strokeColor=#8092A3;fontSize=14;dashed=1;verticalAlign=top;align=left;spacing=12;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="210" y="160" width="1000" height="440" />
+        </mxCell>
+        <mxCell id="gateway" value="API Gateway&#10;REST interno · JWT validado; el servicio autoriza" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#F1F3F5;strokeColor=#526071;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="430" y="90" width="590" height="55" />
+        </mxCell>
+        <mxCell id="api" value="Controlador de evaluación&#10;POST /evaluaciones; POST /actas" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#E5F1FA;strokeColor=#176299;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="250" y="220" width="240" height="100" />
+        </mxCell>
+        <mxCell id="domain" value="Gestor de evaluación y actas&#10;Tres notas vigentes; genera acta; auditoría" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#E5F1FA;strokeColor=#176299;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="590" y="220" width="240" height="100" />
+        </mxCell>
+        <mxCell id="repo" value="Repositorio académico&#10;Notas y actas permanentes; transacción local" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#E5F1FA;strokeColor=#176299;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="930" y="220" width="240" height="100" />
+        </mxCell>
+        <mxCell id="events" value="Adaptador de eventos&#10;Publica ActaFirmada; consume FechaAsignada" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#E5F1FA;strokeColor=#176299;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="250" y="495" width="240" height="100" />
+        </mxCell>
+        <mxCell id="rpc" value="Cliente de Solicitudes&#10;Consulta vigente antes de abrir rúbrica" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#E5F1FA;strokeColor=#176299;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="590" y="495" width="240" height="100" />
+        </mxCell>
+        <mxCell id="db" value="PostgreSQL · Evaluación y actas&#10;Credencial y datos exclusivos del servicio" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#EEE8F7;strokeColor=#7651A5;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="930" y="760" width="300" height="75" />
+        </mxCell>
+        <mxCell id="bus" value="RabbitMQ&#10;Colas durables; ACK; reintento y DLQ" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#FFF0D9;strokeColor=#B97517;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="30" y="760" width="340" height="75" />
+        </mxCell>
+        <mxCell id="outbox" value="Outbox / inbox en BD propia&#10;Propuesta: mismo commit que dato de negocio;&#10;relay confirma broker; deduplicar event_id" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#F1F3F5;strokeColor=#526071;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="430" y="760" width="420" height="90" />
+        </mxCell>
+        <mxCell id="solicitudes" value="Solicitudes (servidor externo)&#10;Datos vigentes; no usar caché para URKUND" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#F1F3F5;strokeColor=#526071;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="590" y="620" width="340" height="60" />
+        </mxCell>
+        <mxCell id="edge0" value="REST · síncrono" source="gateway" target="api" parent="1" edge="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;fontSize=12;labelBackgroundColor=#FFFFFF;strokeColor=#526071;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge1" value="Llamada local · síncrona" source="api" target="domain" parent="1" edge="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;fontSize=12;labelBackgroundColor=#FFFFFF;strokeColor=#526071;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge2" value="Llamada local · síncrona" source="domain" target="repo" parent="1" edge="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;fontSize=12;labelBackgroundColor=#FFFFFF;strokeColor=#526071;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge3" value="JDBC · síncrono" source="repo" target="db" parent="1" edge="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;fontSize=12;labelBackgroundColor=#FFFFFF;strokeColor=#526071;">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="1200" y="355" />
+              <mxPoint x="1240" y="355" />
+              <mxPoint x="1240" y="720" />
+              <mxPoint x="1080" y="720" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge4" value="Llamada local · síncrona" source="events" target="domain" parent="1" edge="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;fontSize=12;labelBackgroundColor=#FFFFFF;strokeColor=#526071;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge5" value="Evento local a outbox · transacción" source="domain" target="events" parent="1" edge="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;fontSize=12;labelBackgroundColor=#FFFFFF;strokeColor=#526071;">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="710" y="385" />
+              <mxPoint x="370" y="385" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge6" value="AMQP · asíncrono" source="events" target="bus" parent="1" edge="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;fontSize=12;labelBackgroundColor=#FFFFFF;dashed=1;strokeColor=#B97517;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge7" value="AMQP · asíncrono" source="bus" target="events" parent="1" edge="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;fontSize=12;labelBackgroundColor=#FFFFFF;dashed=1;strokeColor=#B97517;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge8" value="Llamada local · síncrona" source="domain" target="rpc" parent="1" edge="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;fontSize=12;labelBackgroundColor=#FFFFFF;strokeColor=#526071;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge9" value="gRPC · síncrono; deadline 5 s" source="rpc" target="solicitudes" parent="1" edge="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;fontSize=12;labelBackgroundColor=#FFFFFF;strokeColor=#526071;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="page-5" name="05 · C3: Notificaciones">
+    <mxGraphModel dx="1440" dy="960" grid="1" page="1" pageWidth="1440" pageHeight="960">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="05 · C3: Notificaciones&#10;Responsabilidad: Entrega de avisos. Componentes propuestos; servicios externos fuera del límite." style="rounded=1;whiteSpace=wrap;html=0;fillColor=#F1F3F5;strokeColor=#526071;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="30" y="15" width="1380" height="65" />
+        </mxCell>
+        <mxCell id="boundary" value="Contenedor: Notificaciones · Spring Boot&#10;Cada servicio se despliega por separado; su base no se comparte" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#FFFFFF;strokeColor=#8092A3;fontSize=14;dashed=1;verticalAlign=top;align=left;spacing=12;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="210" y="160" width="1000" height="440" />
+        </mxCell>
+        <mxCell id="gateway" value="API Gateway&#10;REST interno · JWT validado; el servicio autoriza" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#F1F3F5;strokeColor=#526071;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="430" y="90" width="590" height="55" />
+        </mxCell>
+        <mxCell id="api" value="Controlador de avisos&#10;GET /avisos: solo destinatario autenticado" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#E5F1FA;strokeColor=#176299;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="250" y="220" width="240" height="100" />
+        </mxCell>
+        <mxCell id="domain" value="Gestor de entrega&#10;Destinatario; plantilla; idempotencia" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#E5F1FA;strokeColor=#176299;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="590" y="220" width="240" height="100" />
+        </mxCell>
+        <mxCell id="repo" value="Repositorio de avisos&#10;Envíos, estado e intentos" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#E5F1FA;strokeColor=#176299;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="930" y="220" width="240" height="100" />
+        </mxCell>
+        <mxCell id="events" value="Consumidor AMQP&#10;EstadoCambiado / FechaAsignada / ActaFirmada" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#E5F1FA;strokeColor=#176299;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="250" y="495" width="240" height="100" />
+        </mxCell>
+        <mxCell id="worker" value="Worker de avisos&#10;Reintento acotado; correo y avisos web" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#E5F1FA;strokeColor=#176299;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="590" y="495" width="240" height="100" />
+        </mxCell>
+        <mxCell id="db" value="PostgreSQL · Notificaciones&#10;Credencial y datos exclusivos del servicio" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#EEE8F7;strokeColor=#7651A5;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="930" y="760" width="300" height="75" />
+        </mxCell>
+        <mxCell id="bus" value="RabbitMQ&#10;Colas durables; ACK; reintento y DLQ" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#FFF0D9;strokeColor=#B97517;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="30" y="760" width="340" height="75" />
+        </mxCell>
+        <mxCell id="mail" value="Proveedor de correo&#10;Sin documentos ni notas; HU-11" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#F1F3F5;strokeColor=#526071;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="510" y="760" width="330" height="70" />
+        </mxCell>
+        <mxCell id="web" value="Web a través del gateway&#10;Sesión autenticada; destino por usuario" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#F1F3F5;strokeColor=#526071;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="30" y="610" width="350" height="65" />
+        </mxCell>
+        <mxCell id="edge0" value="REST · síncrono" source="gateway" target="api" parent="1" edge="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;fontSize=12;labelBackgroundColor=#FFFFFF;strokeColor=#526071;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge1" value="Llamada local · síncrona" source="api" target="domain" parent="1" edge="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;fontSize=12;labelBackgroundColor=#FFFFFF;strokeColor=#526071;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge2" value="Llamada local · síncrona" source="domain" target="repo" parent="1" edge="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;fontSize=12;labelBackgroundColor=#FFFFFF;strokeColor=#526071;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge3" value="JDBC · síncrono" source="repo" target="db" parent="1" edge="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;fontSize=12;labelBackgroundColor=#FFFFFF;strokeColor=#526071;">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="1200" y="355" />
+              <mxPoint x="1240" y="355" />
+              <mxPoint x="1240" y="720" />
+              <mxPoint x="1080" y="720" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge4" value="Llamada local · síncrona" source="events" target="domain" parent="1" edge="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;fontSize=12;labelBackgroundColor=#FFFFFF;strokeColor=#526071;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge5" value="AMQP · asíncrono" source="bus" target="events" parent="1" edge="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;fontSize=12;labelBackgroundColor=#FFFFFF;dashed=1;strokeColor=#B97517;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge6" value="Trabajo persistido · asíncrono" source="domain" target="worker" parent="1" edge="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;fontSize=12;labelBackgroundColor=#FFFFFF;dashed=1;strokeColor=#B97517;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge7" value="SMTP/TLS · síncrono dentro del worker" source="worker" target="mail" parent="1" edge="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;fontSize=12;labelBackgroundColor=#FFFFFF;strokeColor=#526071;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge8" value="STOMP/WSS · asíncrono" source="worker" target="web" parent="1" edge="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;fontSize=12;labelBackgroundColor=#FFFFFF;dashed=1;strokeColor=#B97517;">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="710" y="650" />
+              <mxPoint x="400" y="650" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

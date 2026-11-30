@@ -1,0 +1,10 @@
+__pycache__/
+.venv/
+*.aux
+*.bbl
+*.bcf
+*.blg
+*.log
+*.out
+*.run.xml
+*.synctex.gz

@@ -1,0 +1,19 @@
+# Bitácora · FORM-TL-02
+
+## 30/11/2026 · Preparación local de Melanie
+
+- Se revisaron los aportes publicados de Steven y Angel sin alterar sus archivos individuales.
+- Con la autorización de Melanie se tomó como base la E1 de `reyshadow0/isr701-pfc`, versión `20ad03510cb1e1e0d5ba10686ae2edfb8ee14c57`, atribuyendo sus requisitos, C1/C2 y ADR al equipo BCCP. No se copió su autoría a MPZ.
+- Se prepararon seis vistas nuevas: contexto de contenedores y cinco C3, con componentes por servicio, bases exclusivas, gateway y mecanismos síncronos/asíncronos.
+- Se propusieron ADR-003 (outbox, inbox, deduplicación y recuperación) y ADR-004 (asignación vigente para autorización y controles del gateway). Son propuestas sin aprobación docente y sin implementación.
+- Se documentó la cobertura de HU-01–HU-12 y RNF-01–RNF-06. La justificación de gRPC usa cifras reales de PE-U1 de Melanie con sus límites; no se atribuye al PFC un rendimiento aún no medido.
+- Apoyo de Codex en revisión de fuentes, diseño, generación de draw.io y PDF, redacción, LaTeX y comprobaciones. Las imágenes se renderizaron para verificar legibilidad; no se presentan como capturas de ejecución de microservicios.
+- Se prepararon tres commits locales con la identidad Melanirr. No se publicaron, conforme a la petición de revisión local.
+- Quedan pendientes la revisión del equipo, el design review docente de diez minutos, la tabla de retroalimentación real, la aceptación de ADR y confirmar el repositorio de entrega respecto a E1.
+
+## 30/11/2026 · Revisión y autorización de publicación
+
+- Melanie revisó el informe y pidió referencias técnicas IEEE con `biblatex`, atribución de la E1 por separado y una declaración breve de apoyo de Codex (OpenAI, GPT-6). Se actualizó el README con el orden de compilación que incluye Biber.
+- El informe recompilado tiene cinco páginas; las cuatro referencias técnicas se verificaron mediante documentación oficial y el CSV original de PE-U1. El diagrama mantiene sus seis vistas.
+- Según lo comunicado por Melanie, el 29/11 no tuvo energía eléctrica y el 30/11 seguía sin suministro; pudo conectarse desde otra casa. Se registra esta circunstancia como explicación de la publicación posterior, sin acreditar una fecha de elaboración distinta de la registrada.
+- Melanie autorizó publicar con su cuenta Melanirr y las fechas reales. Se integraron los ajustes en el tercer commit todavía local, conservando los commits previos de Angel y Steven sin cambios. La publicación no acredita la revisión docente pendiente.

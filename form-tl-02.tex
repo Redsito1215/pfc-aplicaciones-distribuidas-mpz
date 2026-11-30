@@ -6,6 +6,14 @@
 \usepackage{lmodern}
 \usepackage{longtable}
 \usepackage{graphicx}
+\usepackage{csquotes}
+\usepackage[backend=biber,style=ieee]{biblatex}
+\addbibresource{docs/referencias.bib}
+\usepackage[hidelinks]{hyperref}
+\usepackage{booktabs,tabularx}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\hypersetup{pdftitle={FORM-TL-02: Diseño de microservicios MPZ},pdfauthor={Equipo MPZ}}
 \setlength{\emergencystretch}{2em}
 \begin{document}
 \begin{center}
@@ -13,6 +21,18 @@
 Aplicaciones Distribuidas · Equipo MPZ\par
 Muñoz Vera Melanie Michelle · Pozo Castillo Steven Fernando · Zambrano Yong Angel Daniel
 \end{center}
+\textbf{Versión para revisión de diseño, 30/11/2026.}
+Base autorizada: Sistema de gestión de pre-sustentaciones, E1 de
+\href{https://github.com/reyshadow0/isr701-pfc/tree/20ad03510cb1e1e0d5ba10686ae2edfb8ee14c57}{reyshadow0/isr701-pfc (equipo BCCP)}.
+El equipo MPZ amplía ese diseño con atribución, sin adjudicarse sus C1/C2 ni su implementación.
+Los enlaces fijados a la versión consultada están en \texttt{docs/base-e1.md}.
 \input{steven-form-tl-02.tex}
-\input{angel-form-tl-02.tex}
+\input{melanie-form-tl-02.tex}
+\clearpage
+\textbf{Estado de revisión docente: pendiente de confirmar y realizar.}
+Las filas siguientes se conservan como plantilla; no representan observaciones recibidas.
+{\setlength{\tabcolsep}{3pt}\input{angel-form-tl-02.tex}}
+\input{docs/cierre-revision.tex}
+\clearpage
+\printbibliography[heading=subbibliography,title={Referencias técnicas}]
 \end{document}

@@ -1,0 +1,89 @@
+\section{Componentes y decisiones de diseño}
+Equipo MPZ. Preparación de Melanie Muñoz con apoyo de Codex.
+
+\textbf{C3 editable y exportación.} El archivo
+\href{docs/diagramas/c4-nivel3-componentes.drawio}{\texttt{docs/diagramas/c4-nivel3-componentes.drawio}}
+contiene seis pestañas: una vista general y cinco vistas C3, una por contenedor de servicio.
+El \href{docs/diagramas/c4-nivel3-componentes.pdf}{PDF del diagrama} tiene las mismas seis vistas.
+Cada C3 muestra componentes internos, responsabilidades y relaciones con sus dependencias externas.
+No se presenta una vista de cinco cajas de servicios como sustituto de C3~\cite{c4component}.
+
+\textbf{Separación por responsabilidad.} Usuarios cambia con la identidad;
+Cronograma, con las asignaciones; Solicitudes, con el ciclo del expediente;
+Evaluación, con las reglas académicas; Notificaciones, con la entrega de avisos.
+Cada servicio tiene controlador, lógica de dominio y repositorio propios.
+Solo el propietario escribe su PostgreSQL; no hay consultas ni claves foráneas
+entre bases de servicios. MinIO almacena los PDF del expediente y solo lo administra
+Solicitudes. Las notas y actas quedan juntas en Evaluación para confirmar
+las tres notas vigentes en una transacción local (HU-09 y RNF-04).
+
+\textbf{Entrada y seguridad.} Angular funciona en navegador de escritorio y móvil;
+no se presupone una aplicación móvil nativa. El gateway enruta, valida JWT
+y limita solicitudes. El servicio vuelve a autorizar sobre el expediente.
+Como política inicial por validar se proponen 60 solicitudes/minuto por identidad
+y 5 intentos de login/minuto por origen; un exceso produce 429.
+No son resultados medidos ni límites derivados de E1. Deben ajustarse con
+la prueba de 30 usuarios simultáneos de RNF-05, sin rechazar la carga legítima.
+Las suscripciones STOMP/WSS se autentican y restringen al destinatario;
+las bases, el broker y MinIO no se exponen directamente al navegador.
+
+\textbf{Autorización vigente (ADR-004 propuesto).} HU-07 no queda resuelta
+solo con una copia de \texttt{FechaAsignada}: puede estar atrasada tras revocar
+un tribunal. Antes de descargar un expediente, Solicitudes consulta
+la asignación actual a Cronograma mediante \texttt{ConsultarAsignacion},
+un RPC nuevo \emph{propuesto}, cuyo contrato aún debe definirse.
+Si falla la consulta, se rechaza temporalmente la lectura protegida.
+No se promete atomicidad con una revocación concurrente a una descarga
+ya autorizada; esa política requiere una prueba específica.
+
+\textbf{Consulta académica de E1.} Evaluación conserva
+\texttt{SolicitudesService.ConsultarSolicitud}, respaldado por el
+\href{https://github.com/reyshadow0/isr701-pfc/blob/20ad03510cb1e1e0d5ba10686ae2edfb8ee14c57/src/proto/solicitudes.proto}{contrato original}.
+La respuesta contiene identificador, estado, existencia del informe y del
+reporte URKUND, y porcentaje. No contiene autorización de tribunal.
+El cliente debe propagar identidad autenticada y configurar un plazo total
+de cinco segundos, no cinco por cada salto~\cite{grpcdeadlines}. Si no puede confirmar los datos,
+no abre una rúbrica nueva; la contingencia manual es la prevista en E1.
+
+\textbf{Justificación acotada de gRPC.} En la sesión propia de Melanie de PE-U1,
+100 bytes secuenciales en loopback dieron medianas de 0,0901 ms en sockets
+y 1,28585 ms en gRPC. No se elige gRPC por ser más rápido, sino por su contrato
+tipado, plazos y errores explícitos. Estas cifras no predicen la latencia
+de los servicios reales ni acreditan RNF-05~\cite{mpzpeu1}; el enlace al CSV está en
+\texttt{docs/trazabilidad.md}.
+
+\subsection{Consistencia y comportamiento ante fallos}
+\textbf{Eventos (ADR-003 propuesto).} Un cambio de negocio y su outbox
+se guardan en la base del productor en una sola transacción. El relay publica
+mensajes persistentes con publisher confirms. El consumidor confirma después
+de guardar el efecto y su inbox con ID único. Puede haber redelivery: se
+deduplica por ID y se controlan versiones por agregado, sin suponer orden global~\cite{rabbitreliability}.
+Se proponen cinco reintentos con espera creciente y luego DLQ con alerta.
+La entrega SMTP puede duplicarse si el proveedor aceptó el correo y se perdió
+la confirmación. No se promete exactamente una vez.
+
+\begin{tabularx}{\linewidth}{@{}p{3.3cm}X@{}}
+\toprule
+Fallo & Respuesta propuesta y verificación pendiente \\
+\midrule
+Solicitudes caído & No abrir una nueva rúbrica; deadline y error controlado; aplicar contingencia E1. \\
+Cronograma caído & No autorizar una lectura nueva por tribunal usando una copia vieja. \\
+RabbitMQ caído & Conservar outbox y recuperar la publicación; monitorear antigüedad y volumen. \\
+Notificaciones caído & Retener eventos y trabajos; el trámite principal no espera el correo. \\
+MinIO falla & No confirmar una entrega sin archivo; reconciliar objetos huérfanos si falla el registro en BD. \\
+Gateway caído & Se bloquea el acceso externo. La instancia única es un riesgo; no se declara alta disponibilidad. \\
+\bottomrule
+\end{tabularx}
+
+\textbf{Cobertura funcional.} La tabla de Steven cubre HU-01--HU-12.
+Usuarios apoya la autenticación de HU-01/04/07/08; Cronograma es dueño de HU-06;
+Solicitudes atiende HU-01--05, 07, 10 y 12; Evaluación, HU-08/09;
+Notificaciones, HU-11. La matriz completa y los criterios de prueba están
+en \texttt{docs/trazabilidad.md}. El diseño no demuestra todavía disponibilidad
+99,5\,\%, recuperación en 60 minutos ni cero accesos indebidos.
+
+\textbf{Límites del alcance.} No hay nuevas integraciones automáticas con
+URKUND ni el SGA: el porcentaje y el reporte se incorporan al expediente
+según E1. No se atribuyen a MPZ las pruebas o entrevistas de BCCP.
+Los componentes propuestos y ADR-003/004 requieren aceptación e implementación
+posterior; las decisiones base ADR-001/002 se enlazan sin modificarlas.

@@ -1,0 +1,29 @@
+\subsection{B2: recuperación de PostgreSQL}
+
+En cinco repeticiones con una réplica se detuvo PostgreSQL y se consultó
+una solicitud existente con JWT a través de Nginx. Se volvió a iniciar la
+base tras observar el estado \texttt{unhealthy}. El tiempo de recuperación se
+contó desde la orden de arranque hasta el primer HTTP 200.
+
+\begin{center}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{rrrrrr}
+\hline
+Prueba & HTTP & Latencia (s) & \texttt{unhealthy} (s) & HTTP 200 (s) & \texttt{healthy} (s) \\
+\hline
+1 & 503 & 5,010 & 61,157 & 4,202 & 5,699 \\
+2 & 503 & 5,008 & 66,812 & 8,447 & 8,647 \\
+3 & 503 & 5,008 & 66,753 & 8,497 & 8,644 \\
+4 & 503 & 5,006 & 66,845 & 8,411 & 8,557 \\
+5 & 503 & 5,006 & 67,380 & 7,932 & 8,148 \\
+\hline
+\end{tabular}
+\end{center}
+
+Tras la caída, el gateway devolvió HTTP 503 entre 5,006 y 5,010 s.
+La API recuperó HTTP 200 en promedio en 7,498 s
+(mínimo 4,202 s, máximo 8,497 s).
+El servicio recuperó el estado saludable sin reinicio manual ni automático en las cinco pruebas.
+El estado \texttt{unhealthy} se observó entre 61,157 y 67,380 s, por encima de los 50 s previstos.
+Los CSV y logs con marcas UTC se conservan en \texttt{experimentos/B2/evidencias/}.

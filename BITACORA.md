@@ -17,3 +17,9 @@
 - El informe recompilado tiene cinco páginas; las cuatro referencias técnicas se verificaron mediante documentación oficial y el CSV original de PE-U1. El diagrama mantiene sus seis vistas.
 - Según lo comunicado por Melanie, el 29/11 no tuvo energía eléctrica y el 30/11 seguía sin suministro; pudo conectarse desde otra casa. Se registra esta circunstancia como explicación de la publicación posterior, sin acreditar una fecha de elaboración distinta de la registrada.
 - Melanie autorizó publicar con su cuenta Melanirr y las fechas reales. Se integraron los ajustes en el tercer commit todavía local, conservando los commits previos de Angel y Steven sin cambios. La publicación no acredita la revisión docente pendiente.
+
+## 09/12/2026 · Preparación de Docker para GA-SUM-03
+
+- Responsable del bloque: Steven Pozo. Se preparó la configuración de Docker para el servicio de solicitudes con base en la Entrega 2 de BCCP. La guía de prueba registra la revisión de origen.
+- Se agregó Portainer. En una copia local de la Entrega 2 de BCCP, docker compose config --quiet y docker compose up --build --wait completaron correctamente. Ocho contenedores con comprobación de salud quedaron saludables y Portainer respondió en /api/status. Queda pendiente la validación con el contrato de FORM-TL-03 y el código integrado en MPZ.
+- Se usó asistencia de IA para preparar la configuración y documentar los pasos de prueba.

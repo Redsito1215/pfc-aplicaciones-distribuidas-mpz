@@ -1,0 +1,348 @@
+{
+  "info": {
+    "name": "MPZ · API de Solicitudes",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{jwt}}",
+        "type": "string"
+      }
+    ]
+  },
+  "variable": [
+    {
+      "key": "solicitudId",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "Crear solicitud",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/solicitudes",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"titulo\": \"Pre-sustentación de prueba\",\n  \"descripcion\": \"Expediente sintético\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 201\", () => pm.response.to.have.status(201));",
+              "pm.test(\"Devuelve ID y Location coherentes\", () => {",
+              "    const solicitud = pm.response.json();",
+              "    pm.expect(solicitud.id).to.match(/^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/);",
+              "    pm.expect(pm.response.headers.get(\"Location\")).to.eql(\"/api/solicitudes/\" + solicitud.id);",
+              "    pm.collectionVariables.set(\"solicitudId\", solicitud.id);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Consultar solicitud",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/solicitudes/{{solicitudId}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Conserva los datos creados\", () => pm.expect(pm.response.json()).to.deep.include({\"titulo\":\"Pre-sustentación de prueba\",\"descripcion\":\"Expediente sintético\"}));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Modificar solicitud",
+      "request": {
+        "method": "PUT",
+        "url": "{{baseUrl}}/api/solicitudes/{{solicitudId}}",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"titulo\": \"Pre-sustentación actualizada\",\n  \"descripcion\": \"Descripción actualizada\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Devuelve los datos modificados\", () => pm.expect(pm.response.json()).to.deep.include({\"titulo\":\"Pre-sustentación actualizada\",\"descripcion\":\"Descripción actualizada\"}));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Confirmar persistencia",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/solicitudes/{{solicitudId}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Conserva los datos modificados\", () => pm.expect(pm.response.json()).to.deep.include({\"titulo\":\"Pre-sustentación actualizada\",\"descripcion\":\"Descripción actualizada\"}));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Crear sin JWT",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/solicitudes",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"titulo\": \"Pre-sustentación de prueba\",\n  \"descripcion\": \"Expediente sintético\"\n}"
+        },
+        "auth": {
+          "type": "noauth"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 401\", () => pm.response.to.have.status(401));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Consultar sin JWT",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/solicitudes/{{solicitudId}}",
+        "auth": {
+          "type": "noauth"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 401\", () => pm.response.to.have.status(401));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Modificar sin JWT",
+      "request": {
+        "method": "PUT",
+        "url": "{{baseUrl}}/api/solicitudes/{{solicitudId}}",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"titulo\": \"Pre-sustentación actualizada\",\n  \"descripcion\": \"Descripción actualizada\"\n}"
+        },
+        "auth": {
+          "type": "noauth"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 401\", () => pm.response.to.have.status(401));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Consultar con JWT inválido",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/solicitudes/{{solicitudId}}",
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "token-invalido",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 401\", () => pm.response.to.have.status(401));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Consultar una solicitud ajena",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/solicitudes/{{solicitudId}}",
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{jwtOtro}}",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 404\", () => pm.response.to.have.status(404));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Modificar una solicitud ajena",
+      "request": {
+        "method": "PUT",
+        "url": "{{baseUrl}}/api/solicitudes/{{solicitudId}}",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"titulo\": \"Pre-sustentación actualizada\",\n  \"descripcion\": \"Descripción actualizada\"\n}"
+        },
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{jwtOtro}}",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 404\", () => pm.response.to.have.status(404));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Consultar una solicitud inexistente",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/solicitudes/00000000-0000-0000-0000-000000000000"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 404\", () => pm.response.to.have.status(404));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Crear con datos inválidos",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/solicitudes",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"titulo\": \" \",\n  \"descripcion\": \"Expediente sintético\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 400\", () => pm.response.to.have.status(400));"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

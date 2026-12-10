@@ -37,3 +37,9 @@
 - Responsable del bloque: Steven Pozo. Tras confirmarse que la práctica usará la implementación de MPZ, se ajustó Compose a un servicio de solicitudes, PostgreSQL, el gateway Nginx de MPZ y Portainer. Se retiraron los servicios y las variables específicos de BCCP.
 - Se comprobó la configuración de Compose y se prepararon el Dockerfile de una etapa y el script de B1. La ejecución y los datos quedan pendientes de integrar el código propio del servicio y confirmar su configuración.
 - Se usó asistencia de IA para ajustar y verificar la configuración.
+
+## 10/12/2026 · API de Solicitudes y experimento B2
+
+- Responsable del bloque: Melanie Muñoz. Se integraron el alta, la consulta y la modificación con JWT y PostgreSQL. La colección Postman pasó 12 solicitudes y 16 verificaciones con Newman en Docker.
+- Se interrumpió PostgreSQL en cinco repeticiones. El servicio recuperó HTTP 200 en las cinco sin reinicio. Se guardaron [los resultados, los CSV y los logs](experimentos/B2/resultados.md).
+- Se usó Codex para implementar y revisar el código, preparar la colección, automatizar la medición con Docker y redactar la documentación.

@@ -67,7 +67,7 @@ try {
             $bytes = [long](Invoke-Docker image inspect --format '{{.Size}}' $imagen)
 
             Invoke-Docker @argumentosCompose up --wait --wait-timeout 120 bd-solicitudes | Out-Host
-            Invoke-Docker @argumentosCompose create --no-build --no-deps --force-recreate resource-service | Out-Host
+            Invoke-Docker @argumentosCompose up --no-start --no-build --no-deps --force-recreate resource-service | Out-Host
             $contenedor = Invoke-Docker @argumentosCompose ps --all --quiet resource-service
             $reloj.Restart()
             Invoke-Docker start $contenedor | Out-Host

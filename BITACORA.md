@@ -43,3 +43,8 @@
 - Responsable del bloque: Melanie Muñoz. Se integraron el alta, la consulta y la modificación con JWT y PostgreSQL. La colección Postman pasó 12 solicitudes y 16 verificaciones con Newman en Docker.
 - Se interrumpió PostgreSQL en cinco repeticiones. El servicio recuperó HTTP 200 en las cinco sin reinicio. Se guardaron [los resultados, los CSV y los logs](experimentos/B2/resultados.md).
 - Se usó Codex para implementar y revisar el código, preparar la colección, automatizar la medición con Docker y redactar la documentación.
+
+## 10/12/2026 · Análisis de B1
+
+- Responsable del bloque de documentación: Steven Pozo. Se preparó la comparación de las seis mediciones publicadas por Melanie Muñoz, se agregó el script que genera la tabla a partir del CSV y se documentaron los pasos de reproducción en el README.
+- Se usó asistencia de IA para calcular y revisar el resumen y preparar la documentación.

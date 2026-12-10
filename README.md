@@ -4,6 +4,24 @@
 Melanie Muñoz, Steven Pozo y Angel Zambrano.
 Sistema de gestión de pre-sustentaciones.
 
+## GA-SUM-03 · Despliegue y experimento B1
+
+Sigue la [guía de despliegue](docs/ga-sum-03-docker.md) para configurar `.env` y levantar el sistema con Docker Compose.
+
+Desde la raíz, con Docker Desktop activo y PowerShell 7, ejecuta:
+
+```powershell
+pwsh -File experimentos/b1.ps1 -Repeticiones 3
+```
+
+El experimento genera un CSV nuevo en `data/`. Para regenerar la tabla de la ejecución registrada, usa Python 3:
+
+```powershell
+python analysis/resumen_b1.py data/b1-d85e54d901e7.csv
+```
+
+[Resultados de B1](experimentos/B1/resultados.md) · [CSV original](data/b1-d85e54d901e7.csv)
+
 ## Documentos
 
 - [Informe integrado](docs/form-tl-02.pdf).

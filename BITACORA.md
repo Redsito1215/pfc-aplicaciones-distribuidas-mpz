@@ -23,3 +23,11 @@
 - Responsable del bloque: Steven Pozo. Se preparó la configuración de Docker para el servicio de solicitudes con base en la Entrega 2 de BCCP. La guía de prueba registra la revisión de origen.
 - Se agregó Portainer. En una copia local de la Entrega 2 de BCCP, docker compose config --quiet y docker compose up --build --wait completaron correctamente. Ocho contenedores con comprobación de salud quedaron saludables y Portainer respondió en /api/status. Queda pendiente la validación con el contrato de FORM-TL-03 y el código integrado en MPZ.
 - Se usó asistencia de IA para preparar la configuración y documentar los pasos de prueba.
+
+## 10/12/2026 · Hipótesis, gateway y script de carga
+
+- Responsable del bloque: Angel Zambrano. Se escribieron las hipótesis de B1, B2 y B3 antes de medir (docs/hipotesis.md).
+- Se configuró Nginx como balanceador: resolver de Docker cada 5 s para repartir entre réplicas, corte a 5 s y errores 502 y 504 devueltos como 503 (gateway/nginx.conf).
+- Se preparó el script de carga de B3 con hey en un contenedor con versión fija por digest (experimentos/b3_carga.cmd). La ruta del endpoint queda pendiente hasta que esté el servicio.
+- Problema resuelto: el binario de hey para Windows ya no se puede descargar; se usó la imagen de Docker.
+- Se usó Claude para revisar las hipótesis y para guiar la configuración de Nginx y el script.

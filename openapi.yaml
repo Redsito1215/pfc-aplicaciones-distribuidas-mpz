@@ -1,0 +1,125 @@
+openapi: 3.0.3
+info:
+  title: API de Solicitudes MPZ
+  version: 2.0.0
+  description: Contrato implementado para GA-SUM-03.
+servers:
+  - url: http://localhost:8080
+security:
+  - bearerAuth: []
+paths:
+  /api/solicitudes:
+    post:
+      operationId: crearSolicitud
+      summary: Crear una solicitud para el titular del JWT
+      requestBody:
+        $ref: '#/components/requestBodies/Datos'
+      responses:
+        '201':
+          description: Solicitud creada
+          headers:
+            Location:
+              description: Ruta relativa de la solicitud creada
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Solicitud'
+        '400':
+          $ref: '#/components/responses/DatosInvalidos'
+        '401':
+          $ref: '#/components/responses/NoAutenticado'
+        '503':
+          $ref: '#/components/responses/NoDisponible'
+  /api/solicitudes/{id}:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+    get:
+      operationId: consultarSolicitud
+      summary: Consultar una solicitud propia
+      responses:
+        '200':
+          $ref: '#/components/responses/Solicitud'
+        '400':
+          $ref: '#/components/responses/DatosInvalidos'
+        '401':
+          $ref: '#/components/responses/NoAutenticado'
+        '404':
+          $ref: '#/components/responses/NoEncontrada'
+        '503':
+          $ref: '#/components/responses/NoDisponible'
+    put:
+      operationId: modificarSolicitud
+      summary: Reemplazar el título y la descripción de una solicitud propia
+      requestBody:
+        $ref: '#/components/requestBodies/Datos'
+      responses:
+        '200':
+          $ref: '#/components/responses/Solicitud'
+        '400':
+          $ref: '#/components/responses/DatosInvalidos'
+        '401':
+          $ref: '#/components/responses/NoAutenticado'
+        '404':
+          $ref: '#/components/responses/NoEncontrada'
+        '503':
+          $ref: '#/components/responses/NoDisponible'
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+      description: HS256. Emisor mpz, audiencia solicitudes, exp y sub obligatorios.
+  requestBodies:
+    Datos:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Datos'
+  schemas:
+    Datos:
+      type: object
+      required: [titulo, descripcion]
+      properties:
+        titulo:
+          type: string
+          minLength: 1
+          maxLength: 200
+          pattern: '\S'
+        descripcion:
+          type: string
+          minLength: 1
+          maxLength: 2000
+          pattern: '\S'
+    Solicitud:
+      allOf:
+        - $ref: '#/components/schemas/Datos'
+        - type: object
+          required: [id]
+          properties:
+            id:
+              type: string
+              format: uuid
+  responses:
+    DatosInvalidos:
+      description: JSON, campos o identificador inválidos
+    NoAutenticado:
+      description: Falta un JWT válido
+    NoEncontrada:
+      description: Solicitud inexistente o ajena al titular del JWT
+    NoDisponible:
+      description: Servicio o base de datos temporalmente no disponibles
+    Solicitud:
+      description: Solicitud del titular del JWT
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Solicitud'

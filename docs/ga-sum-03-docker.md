@@ -1,12 +1,23 @@
-# Configuración local de Steven para GA-SUM-03
+# Despliegue local de MPZ para GA-SUM-03
 
-La configuración adapta la Entrega 2 de [BCCP](https://github.com/reyshadow0/isr701-pfc) como base provisional, en el commit `8ae62c5ebf5fbc2d2995b311275403bca677ad00`. Conserva Nginx, autenticación, notificaciones y RabbitMQ porque el servicio principal de solicitudes depende de ese entorno. Agrega Portainer al despliegue local. El Dockerfile conserva Maven y Java 21, el usuario sin privilegios y la comprobación de salud en el puerto 8002.
+Compose define el servicio de solicitudes, su base PostgreSQL con volumen persistente, el gateway Nginx de MPZ y Portainer. El gateway publica el puerto 8080 y Portainer el 9443 en la interfaz local.
 
-## Probar con la Entrega 2
+## Integración del servicio
 
-1. Clona la Entrega 2 de BCCP en una carpeta de prueba. Copia allí `docker-compose.yml`, `.env.example`, `src/resource-service/Dockerfile` y `src/resource-service/.dockerignore` respetando sus rutas. Integra las reglas de `.gitignore` en el archivo existente.
-2. Desde la raíz, crea el archivo local con `Copy-Item .env.example .env` y cambia los valores de ejemplo. Mantén `.env` fuera de Git. En esta base, el servicio valida JWT mediante las claves públicas de auth-service.
-3. Ejecuta `docker compose config --quiet`, luego `docker compose up --build -d` y `docker compose ps`. El gateway queda en `http://localhost:8080`; Portainer, en `https://localhost:9443`. En Portainer configura el administrador y selecciona el entorno local.
-4. Cuando el equipo confirme la implementación que usará MPZ, integra los archivos en su rama y ajusta las rutas o variables que difieran. Confirma con Melanie el contrato antes de validar Postman.
+El código Maven de MPZ debe quedar en `src/resource-service/`, con `pom.xml` y `src/`. El Dockerfile actual espera `target/resource-service-2.0.0.jar`, el puerto 8002 y `/actuator/health`. Al integrar el servicio, comprobar el nombre del JAR, el puerto, el endpoint de salud y las variables que lee la aplicación. Compose propone `DB_URL`, `DB_USUARIO`, `DB_CONTRASENA` y `JWT_SECRET`.
 
-Portainer usa el socket del motor Docker y queda accesible desde el equipo local.
+## Arranque y verificación
+
+1. Copiar `.env.example` a `.env` con `Copy-Item .env.example .env` y sustituir los valores de ejemplo. Mantener `.env` fuera de Git.
+2. Ejecutar `docker compose config --quiet` y después `docker compose up --build --wait`.
+3. Comprobar `docker compose ps`, abrir `http://localhost:8080/salud` y configurar el administrador de Portainer en `https://localhost:9443`. Portainer usa el socket de Docker y solo se publica localmente.
+
+La prueba de referencia del 9 de diciembre se ejecutó con BCCP. Para medir B1 se debe usar el mismo código de MPZ en la imagen de una etapa y en la multietapa.
+
+## Experimento B1
+
+Con el código de MPZ integrado y `.env` configurado, ejecutar `pwsh -File experimentos/b1.ps1 -Repeticiones 3`. Comprobar primero que ambos Dockerfiles apunten al mismo JAR y al mismo endpoint de salud.
+
+El script usa una copia temporal del código para añadir el mismo comentario antes de cada reconstrucción con caché. Inicia PostgreSQL antes de medir el arranque del servicio. Alterna el orden de las variantes y guarda las mediciones originales en un CSV nuevo en `data/`. El tamaño corresponde a la medida que devuelve `docker image inspect`, en bytes. Los tiempos se registran en milisegundos.
+
+Registrar el sistema operativo, procesador, memoria y versión de Docker. Capturar el tamaño de las dos imágenes durante la sesión y conservar el CSV para el análisis y el archivo de sumas del equipo.

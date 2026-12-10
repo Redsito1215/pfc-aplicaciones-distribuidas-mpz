@@ -1,0 +1,14 @@
+FROM maven:3.9-eclipse-temurin-21
+WORKDIR /app
+COPY pom.xml .
+RUN mvn -B -q dependency:go-offline
+COPY src ./src
+RUN mvn -B -q package -DskipTests \
+    && cp target/resource-service-2.0.0.jar app.jar \
+    && groupadd --system app \
+    && useradd --system --gid app app
+USER app
+EXPOSE 8002
+HEALTHCHECK --interval=10s --timeout=3s --start-period=60s --retries=5 \
+  CMD curl --fail --silent http://127.0.0.1:8002/actuator/health > /dev/null || exit 1
+ENTRYPOINT ["java", "-XX:MaxRAMPercentage=75", "-jar", "app.jar"]

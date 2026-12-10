@@ -20,8 +20,7 @@
 
 ## 09/12/2026 · Preparación de Docker para GA-SUM-03
 
-- Responsable del bloque: Steven Pozo. Se preparó la configuración de Docker para el servicio de solicitudes con base en la Entrega 2 de BCCP. La guía de prueba registra la revisión de origen.
-- Se agregó Portainer. En una copia local de la Entrega 2 de BCCP, docker compose config --quiet y docker compose up --build --wait completaron correctamente. Ocho contenedores con comprobación de salud quedaron saludables y Portainer respondió en /api/status. Queda pendiente la validación con el contrato de FORM-TL-03 y el código integrado en MPZ.
+- Responsable del bloque: Steven Pozo. Se preparó una configuración provisional de Docker y se probó en una copia local de BCCP. Esa prueba corresponde al despliegue de referencia. La validación de MPZ se hará con su implementación propia.
 - Se usó asistencia de IA para preparar la configuración y documentar los pasos de prueba.
 
 ## 10/12/2026 · Hipótesis, gateway y script de carga
@@ -32,3 +31,9 @@
 - Se preparó el script de carga de B3 con hey en un contenedor con versión fija por digest (experimentos/b3_carga.cmd). La ruta del endpoint queda pendiente hasta que esté el servicio.
 - Problema resuelto: el binario de hey para Windows ya no se puede descargar; se usó la imagen de Docker.
 - Se usó Claude para revisar las hipótesis y para guiar la configuración de Nginx y el script.
+
+## 10/12/2026 · Ajuste del despliegue de MPZ
+
+- Responsable del bloque: Steven Pozo. Tras confirmarse que la práctica usará la implementación de MPZ, se ajustó Compose a un servicio de solicitudes, PostgreSQL, el gateway Nginx de MPZ y Portainer. Se retiraron los servicios y las variables específicos de BCCP.
+- Se comprobó la configuración de Compose y se prepararon el Dockerfile de una etapa y el script de B1. La ejecución y los datos quedan pendientes de integrar el código propio del servicio y confirmar su configuración.
+- Se usó asistencia de IA para ajustar y verificar la configuración.

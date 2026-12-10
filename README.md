@@ -1,6 +1,7 @@
 # FORM-TL-02 · Diseño de microservicios
 
-**Equipo MPZ:** Melanie Muñoz, Steven Pozo y Angel Zambrano.
+**Equipo MPZ:** 
+Melanie Muñoz, Steven Pozo y Angel Zambrano.
 Sistema de gestión de pre-sustentaciones.
 
 ## Documentos

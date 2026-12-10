@@ -1,0 +1,7 @@
+"fecha","variante","repeticion","imagen","tamano_bytes","construccion_sin_cache_ms","construccion_con_cache_ms","arranque_healthy_ms"
+"2026-12-10T12:59:22.0244619-05:00","una-etapa","1","mpz-b1-d85e54d901e7-una-etapa:r1","1128062340","85089","25764","17089"
+"2026-12-10T13:01:20.4639144-05:00","multietapa","1","mpz-b1-d85e54d901e7-multietapa:r1","356585789","74649","20464","17048"
+"2026-12-10T13:03:19.3856526-05:00","multietapa","2","mpz-b1-d85e54d901e7-multietapa:r2","356585856","77905","19935","16856"
+"2026-12-10T13:06:26.8481285-05:00","una-etapa","2","mpz-b1-d85e54d901e7-una-etapa:r2","1128062997","104790","55885","17329"
+"2026-12-10T13:08:41.1536789-05:00","una-etapa","3","mpz-b1-d85e54d901e7-una-etapa:r3","1128062724","83977","28910","16965"
+"2026-12-10T13:10:28.8225111-05:00","multietapa","3","mpz-b1-d85e54d901e7-multietapa:r3","356585810","67835","18531","16937"

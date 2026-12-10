@@ -1,4 +1,4 @@
-# Bitácora · FORM-TL-02
+# Bitácora del equipo MPZ
 
 ## 30/11/2026 · Preparación local de Melanie
 
@@ -26,6 +26,7 @@
 
 ## 10/12/2026 · Hipótesis, gateway y script de carga
 
+- Presentes: Angel Zambrano (trabajo individual).
 - Responsable del bloque: Angel Zambrano. Se escribieron las hipótesis de B1, B2 y B3 antes de medir (docs/hipotesis.md).
 - Se configuró Nginx como balanceador: resolver de Docker cada 5 s para repartir entre réplicas, corte a 5 s y errores 502 y 504 devueltos como 503 (gateway/nginx.conf).
 - Se preparó el script de carga de B3 con hey en un contenedor con versión fija por digest (experimentos/b3_carga.cmd). La ruta del endpoint queda pendiente hasta que esté el servicio.

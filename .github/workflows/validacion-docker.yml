@@ -1,0 +1,39 @@
+name: Verificación de arranque MPZ
+on:
+  push:
+    branches: [ga-sum-03/validacion-docker]
+permissions:
+  contents: read
+jobs:
+  compose:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Clonar main en un directorio limpio
+        run: |
+          git clone --depth 1 https://github.com/Redsito1215/pfc-aplicaciones-distribuidas-mpz.git mpz
+          git -C mpz rev-parse HEAD
+      - name: Construir y comprobar el despliegue
+        working-directory: mpz
+        shell: bash
+        run: |
+          printf 'Usuario=%s Equipo=%s Fecha=%s\n' "$(whoami)" "$(hostname)" "$(TZ=America/Guayaquil date --iso-8601=seconds)"
+          docker version --format '{{.Server.Version}}'
+          docker compose version
+          cp .env.example .env
+          sed -i "s/^BD_SOLICITUDES_CONTRASENA=.*/BD_SOLICITUDES_CONTRASENA=$(openssl rand -hex 24)/;s/^JWT_SECRET=.*/JWT_SECRET=$(openssl rand -hex 32)/" .env
+          docker compose config --quiet
+          docker compose up --build --wait --wait-timeout 180
+          docker compose ps
+          test "$(curl -fsS http://127.0.0.1:8080/salud)" = ok
+          curl -fsS http://127.0.0.1:8080/actuator/health | jq -e '.status == "UP"'
+          curl -fkSs --retry 10 --retry-delay 2 --retry-all-errors https://127.0.0.1:9443/api/status | jq -e 'has("Version") or has("version")'
+          echo 'Verificados Nginx, Solicitudes y Portainer.'
+      - name: Mostrar diagnóstico si falla
+        if: failure()
+        working-directory: mpz
+        run: docker compose ps -a
+      - name: Detener el entorno de prueba
+        if: always()
+        working-directory: mpz
+        run: docker compose down

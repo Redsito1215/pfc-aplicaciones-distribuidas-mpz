@@ -58,5 +58,10 @@
 ## 11/12/2026 · Revisión de despliegue y reproducción
 
 - Responsable del bloque: Steven Pozo. Se actualizó la guía para desplegar desde un clon limpio y se enlazaron los pasos de reproducción de B2 y B3 desde el README.
-- Se verificaron los 21 archivos de SHA256SUMS en la revisión 542a0f3. Queda pendiente ejecutar el arranque desde el clon limpio en un equipo con Docker y guardar evidencia.
+- Se verificaron los 21 archivos de SHA256SUMS en la revisión 542a0f3. El arranque desde un clon limpio se verificó después en el registro de validación de esta fecha.
 - Se usó asistencia de IA para revisar y actualizar la documentación.
+
+## 11/12/2026 · Verificación de arranque desde un clon limpio
+
+- La [ejecución de Docker Compose en GitHub Actions](https://github.com/Redsito1215/pfc-aplicaciones-distribuidas-mpz/actions/runs/48818181057) construyó y levantó la revisión d85df7b en un runner Ubuntu. El registro identifica el usuario del runner, el equipo y la hora de Ecuador.
+- PostgreSQL y el servicio de solicitudes alcanzaron su estado saludable. Se comprobó la respuesta de Nginx en /salud, el estado UP del servicio en /actuator/health y la respuesta de Portainer en /api/status. El trabajo finalizó correctamente y detuvo el entorno de prueba.

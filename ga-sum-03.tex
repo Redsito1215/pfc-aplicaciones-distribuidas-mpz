@@ -37,7 +37,7 @@ Angel Daniel Zambrano Yong
 \textbf{Resumen.} La API de Solicitudes se verificó en Docker con 12 peticiones y
 16 comprobaciones de Newman. La imagen multietapa ocupó un \(68{,}39\)~\% menos
 (B1). Tras restablecer PostgreSQL, la API volvió a responder en 7,498 s en
-promedio y se recuperó en las cinco pruebas sin reiniciar el servicio (B2).
+promedio, sin reinicios. Al interrumpir Java, Docker reinició el servicio en las cinco pruebas y la API recuperó HTTP 200 en 13,725 s en promedio (B2).
 Con la carga evaluada, el rendimiento medio pasó de 601,98 a 287,37
 solicitudes/s al escalar de una a tres réplicas (B3).
 
@@ -74,7 +74,7 @@ Se usaron registros sintéticos y una base compartida por las réplicas de B3.
 
 \textbf{Hipótesis registradas.} B1 preveía una reducción de tamaño de al menos
 \(50\)~\% y un arranque similar. B2 preveía recuperación automática y HTTP
-503 en torno a 5 s. B3 preveía entre 1,5 y 2 veces el rendimiento y una caída
+503 en torno a 5 s al caer la base. Para la caída de Java preveía reinicio automático, HTTP 503 inmediato y recuperación HTTP en 20--30 s. B3 preveía entre 1,5 y 2 veces el rendimiento y una caída
 del p95 de entre \(30\)~\% y \(50\)~\%. El registro previo está en
 \archivo{docs/hipotesis.md}.
 
@@ -109,10 +109,8 @@ de las diferencias de tiempo. El CSV original contiene seis filas.
 
 \input{docs/melanie-b2.tex}
 
-\textbf{Alcance de B2.} Las cinco repeticiones corresponden a la caída de
-PostgreSQL. La hipótesis sobre la interrupción del proceso del propio
-microservicio queda sin evaluar. Se distingue el primer HTTP 200 del
-momento en que Docker vuelve a observar \texttt{healthy}~\cite{compose}.
+\clearpage
+\input{docs/melanie-b2-servicio.tex}
 
 \clearpage
 \section{B3. Escalado de una a tres réplicas}
@@ -161,7 +159,7 @@ requiere medir recursos y prolongar las pruebas.
       771,48 MB medios y el arranque comparable.
 \item \textbf{B2.} Se recuperó el servicio automáticamente en las cinco
       caídas de la base. La detección mediante el chequeo de salud tardó
-      de 61,157 a 67,380 s y superó los 50 s previstos.
+      de 61,157 a 67,380 s y superó los 50 s previstos. Al interrumpir Java, Docker reinició el microservicio una vez por prueba y la API volvió antes de los 20--30 s previstos.
 \item \textbf{B3.} Una réplica sostuvo mayor rendimiento y menor p95 en
       este escenario. El reparto verificado confirma que las tres
       instancias participaron en la medición.

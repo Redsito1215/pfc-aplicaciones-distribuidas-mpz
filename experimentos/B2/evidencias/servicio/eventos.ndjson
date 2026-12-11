@@ -1,0 +1,75 @@
+{"accion":"exec_create: kill -TERM 1","instante_unix_ms":1796967237331,"execID":"a920f67aa17d292de8cc902d9f0afc8bf98b1180252e6449dac65ac706bd7f3b"}
+{"accion":"exec_start: kill -TERM 1","instante_unix_ms":1796967237337,"execID":"a920f67aa17d292de8cc902d9f0afc8bf98b1180252e6449dac65ac706bd7f3b"}
+{"accion":"exec_die","instante_unix_ms":1796967237420,"exitCode":"0","execID":"a920f67aa17d292de8cc902d9f0afc8bf98b1180252e6449dac65ac706bd7f3b"}
+{"accion":"die","instante_unix_ms":1796967237971,"exitCode":"143"}
+{"accion":"start","instante_unix_ms":1796967238471}
+{"accion":"exec_create: /bin/sh -c wget -qO- http://127.0.0.1:8002/actuator/health || exit 1","instante_unix_ms":1796967243473,"execID":"f34677fe7ffd1756899d39234e843b6c0e0ae48b900bc718b14f4aa5e9fc5d66"}
+{"accion":"exec_start: /bin/sh -c wget -qO- http://127.0.0.1:8002/actuator/health || exit 1","instante_unix_ms":1796967243474,"execID":"f34677fe7ffd1756899d39234e843b6c0e0ae48b900bc718b14f4aa5e9fc5d66"}
+{"accion":"exec_die","instante_unix_ms":1796967243554,"exitCode":"1","execID":"f34677fe7ffd1756899d39234e843b6c0e0ae48b900bc718b14f4aa5e9fc5d66"}
+{"accion":"exec_create: /bin/sh -c wget -qO- http://127.0.0.1:8002/actuator/health || exit 1","instante_unix_ms":1796967248557,"execID":"1209cdef4262f726fe2c4dfd25be74223a8e1e587a227f9314f21b823ea91416"}
+{"accion":"exec_start: /bin/sh -c wget -qO- http://127.0.0.1:8002/actuator/health || exit 1","instante_unix_ms":1796967248557,"execID":"1209cdef4262f726fe2c4dfd25be74223a8e1e587a227f9314f21b823ea91416"}
+{"accion":"exec_die","instante_unix_ms":1796967248657,"exitCode":"1","execID":"1209cdef4262f726fe2c4dfd25be74223a8e1e587a227f9314f21b823ea91416"}
+{"accion":"exec_create: /bin/sh -c wget -qO- http://127.0.0.1:8002/actuator/health || exit 1","instante_unix_ms":1796967253660,"execID":"d021e9ea13d3aeefbbcd78b8f796effbf2a8334894b32b7b6f6906a7b562c279"}
+{"accion":"exec_start: /bin/sh -c wget -qO- http://127.0.0.1:8002/actuator/health || exit 1","instante_unix_ms":1796967253660,"execID":"d021e9ea13d3aeefbbcd78b8f796effbf2a8334894b32b7b6f6906a7b562c279"}
+{"accion":"exec_die","instante_unix_ms":1796967253842,"exitCode":"0","execID":"d021e9ea13d3aeefbbcd78b8f796effbf2a8334894b32b7b6f6906a7b562c279"}
+{"accion":"health_status: healthy","instante_unix_ms":1796967253844}
+{"accion":"exec_create: kill -TERM 1","instante_unix_ms":1796967254803,"execID":"ed0999c5652c7d321694520f11d2b3dbd6fe6011af16ba7765abdef64188a3ad"}
+{"accion":"exec_start: kill -TERM 1","instante_unix_ms":1796967254811,"execID":"ed0999c5652c7d321694520f11d2b3dbd6fe6011af16ba7765abdef64188a3ad"}
+{"accion":"exec_die","instante_unix_ms":1796967254899,"exitCode":"0","execID":"ed0999c5652c7d321694520f11d2b3dbd6fe6011af16ba7765abdef64188a3ad"}
+{"accion":"die","instante_unix_ms":1796967255506,"exitCode":"143"}
+{"accion":"start","instante_unix_ms":1796967255982}
+{"accion":"exec_create: /bin/sh -c wget -qO- http://127.0.0.1:8002/actuator/health || exit 1","instante_unix_ms":1796967260984,"execID":"df973fadcf99fb9f388257998294f69a8cb837ee474a7b7911c377080daaa60a"}
+{"accion":"exec_start: /bin/sh -c wget -qO- http://127.0.0.1:8002/actuator/health || exit 1","instante_unix_ms":1796967260985,"execID":"df973fadcf99fb9f388257998294f69a8cb837ee474a7b7911c377080daaa60a"}
+{"accion":"exec_die","instante_unix_ms":1796967261067,"exitCode":"1","execID":"df973fadcf99fb9f388257998294f69a8cb837ee474a7b7911c377080daaa60a"}
+{"accion":"exec_create: /bin/sh -c wget -qO- http://127.0.0.1:8002/actuator/health || exit 1","instante_unix_ms":1796967266069,"execID":"fdc85d01d8b19c3a3b4453a25e796adce474c2629c8892cdedf9023c8ba5a5f6"}
+{"accion":"exec_start: /bin/sh -c wget -qO- http://127.0.0.1:8002/actuator/health || exit 1","instante_unix_ms":1796967266069,"execID":"fdc85d01d8b19c3a3b4453a25e796adce474c2629c8892cdedf9023c8ba5a5f6"}
+{"accion":"exec_die","instante_unix_ms":1796967266179,"exitCode":"1","execID":"fdc85d01d8b19c3a3b4453a25e796adce474c2629c8892cdedf9023c8ba5a5f6"}
+{"accion":"exec_create: /bin/sh -c wget -qO- http://127.0.0.1:8002/actuator/health || exit 1","instante_unix_ms":1796967271180,"execID":"9866f14fa435582631d642b7ee6633e7c4c7811ffa83c08630ec5b00a4ab5ea5"}
+{"accion":"exec_start: /bin/sh -c wget -qO- http://127.0.0.1:8002/actuator/health || exit 1","instante_unix_ms":1796967271181,"execID":"9866f14fa435582631d642b7ee6633e7c4c7811ffa83c08630ec5b00a4ab5ea5"}
+{"accion":"exec_die","instante_unix_ms":1796967271352,"exitCode":"0","execID":"9866f14fa435582631d642b7ee6633e7c4c7811ffa83c08630ec5b00a4ab5ea5"}
+{"accion":"health_status: healthy","instante_unix_ms":1796967271353}
+{"accion":"exec_create: kill -TERM 1","instante_unix_ms":1796967272194,"execID":"0248b73527f5e47a1a70a84f4216546b5bee01ef85af9c5bee32dec5f32f7ee0"}
+{"accion":"exec_start: kill -TERM 1","instante_unix_ms":1796967272203,"execID":"0248b73527f5e47a1a70a84f4216546b5bee01ef85af9c5bee32dec5f32f7ee0"}
+{"accion":"exec_die","instante_unix_ms":1796967272278,"exitCode":"0","execID":"0248b73527f5e47a1a70a84f4216546b5bee01ef85af9c5bee32dec5f32f7ee0"}
+{"accion":"die","instante_unix_ms":1796967272732,"exitCode":"143"}
+{"accion":"start","instante_unix_ms":1796967273192}
+{"accion":"exec_create: /bin/sh -c wget -qO- http://127.0.0.1:8002/actuator/health || exit 1","instante_unix_ms":1796967278193,"execID":"5b021f2a31357d8ee15ac8d071459eba457673a4759abd69c015e728c19c4e04"}
+{"accion":"exec_start: /bin/sh -c wget -qO- http://127.0.0.1:8002/actuator/health || exit 1","instante_unix_ms":1796967278193,"execID":"5b021f2a31357d8ee15ac8d071459eba457673a4759abd69c015e728c19c4e04"}
+{"accion":"exec_die","instante_unix_ms":1796967278286,"exitCode":"1","execID":"5b021f2a31357d8ee15ac8d071459eba457673a4759abd69c015e728c19c4e04"}
+{"accion":"exec_create: /bin/sh -c wget -qO- http://127.0.0.1:8002/actuator/health || exit 1","instante_unix_ms":1796967283289,"execID":"44b66bd3fc31f6ead1da31ed2edca23a83e76ef1aec1f222db0b18d73f308c88"}
+{"accion":"exec_start: /bin/sh -c wget -qO- http://127.0.0.1:8002/actuator/health || exit 1","instante_unix_ms":1796967283289,"execID":"44b66bd3fc31f6ead1da31ed2edca23a83e76ef1aec1f222db0b18d73f308c88"}
+{"accion":"exec_die","instante_unix_ms":1796967283440,"exitCode":"1","execID":"44b66bd3fc31f6ead1da31ed2edca23a83e76ef1aec1f222db0b18d73f308c88"}
+{"accion":"exec_create: /bin/sh -c wget -qO- http://127.0.0.1:8002/actuator/health || exit 1","instante_unix_ms":1796967288442,"execID":"b1973a6da816ed7b9735ba5b54eea10e107860dbd92afbd556116bc5571816e8"}
+{"accion":"exec_start: /bin/sh -c wget -qO- http://127.0.0.1:8002/actuator/health || exit 1","instante_unix_ms":1796967288442,"execID":"b1973a6da816ed7b9735ba5b54eea10e107860dbd92afbd556116bc5571816e8"}
+{"accion":"exec_die","instante_unix_ms":1796967288614,"exitCode":"0","execID":"b1973a6da816ed7b9735ba5b54eea10e107860dbd92afbd556116bc5571816e8"}
+{"accion":"health_status: healthy","instante_unix_ms":1796967288616}
+{"accion":"exec_create: kill -TERM 1","instante_unix_ms":1796967289442,"execID":"92cd6b58d687ca35909f9bddd250f7cfedfc5034422d6657091ca37f3e06c1b1"}
+{"accion":"exec_start: kill -TERM 1","instante_unix_ms":1796967289451,"execID":"92cd6b58d687ca35909f9bddd250f7cfedfc5034422d6657091ca37f3e06c1b1"}
+{"accion":"exec_die","instante_unix_ms":1796967289520,"exitCode":"0","execID":"92cd6b58d687ca35909f9bddd250f7cfedfc5034422d6657091ca37f3e06c1b1"}
+{"accion":"die","instante_unix_ms":1796967290001,"exitCode":"143"}
+{"accion":"start","instante_unix_ms":1796967290441}
+{"accion":"exec_create: /bin/sh -c wget -qO- http://127.0.0.1:8002/actuator/health || exit 1","instante_unix_ms":1796967295443,"execID":"f2af7fdf1154760cb3ae9dca2a9dd97c4ea548eb2cc9941461499cca14abf989"}
+{"accion":"exec_start: /bin/sh -c wget -qO- http://127.0.0.1:8002/actuator/health || exit 1","instante_unix_ms":1796967295444,"execID":"f2af7fdf1154760cb3ae9dca2a9dd97c4ea548eb2cc9941461499cca14abf989"}
+{"accion":"exec_die","instante_unix_ms":1796967295608,"exitCode":"1","execID":"f2af7fdf1154760cb3ae9dca2a9dd97c4ea548eb2cc9941461499cca14abf989"}
+{"accion":"exec_create: /bin/sh -c wget -qO- http://127.0.0.1:8002/actuator/health || exit 1","instante_unix_ms":1796967300610,"execID":"9aa9fbbd8d1d0e5813ab4760e92f6813aad5b04dfb7c343e54a555b625891a61"}
+{"accion":"exec_start: /bin/sh -c wget -qO- http://127.0.0.1:8002/actuator/health || exit 1","instante_unix_ms":1796967300610,"execID":"9aa9fbbd8d1d0e5813ab4760e92f6813aad5b04dfb7c343e54a555b625891a61"}
+{"accion":"exec_die","instante_unix_ms":1796967300709,"exitCode":"1","execID":"9aa9fbbd8d1d0e5813ab4760e92f6813aad5b04dfb7c343e54a555b625891a61"}
+{"accion":"exec_create: /bin/sh -c wget -qO- http://127.0.0.1:8002/actuator/health || exit 1","instante_unix_ms":1796967305710,"execID":"743a99683f0a65acef650d2f82acc607834d72b998cae4fe3205e2e503dfd574"}
+{"accion":"exec_start: /bin/sh -c wget -qO- http://127.0.0.1:8002/actuator/health || exit 1","instante_unix_ms":1796967305711,"execID":"743a99683f0a65acef650d2f82acc607834d72b998cae4fe3205e2e503dfd574"}
+{"accion":"exec_die","instante_unix_ms":1796967305866,"exitCode":"0","execID":"743a99683f0a65acef650d2f82acc607834d72b998cae4fe3205e2e503dfd574"}
+{"accion":"health_status: healthy","instante_unix_ms":1796967305867}
+{"accion":"exec_create: kill -TERM 1","instante_unix_ms":1796967306519,"execID":"145dede1c6e9a1a72afefc2664e68fb7ea2629892c6662a364f041918c480e17"}
+{"accion":"exec_start: kill -TERM 1","instante_unix_ms":1796967306525,"execID":"145dede1c6e9a1a72afefc2664e68fb7ea2629892c6662a364f041918c480e17"}
+{"accion":"exec_die","instante_unix_ms":1796967306604,"exitCode":"0","execID":"145dede1c6e9a1a72afefc2664e68fb7ea2629892c6662a364f041918c480e17"}
+{"accion":"die","instante_unix_ms":1796967307066,"exitCode":"143"}
+{"accion":"start","instante_unix_ms":1796967307526}
+{"accion":"exec_create: /bin/sh -c wget -qO- http://127.0.0.1:8002/actuator/health || exit 1","instante_unix_ms":1796967312527,"execID":"a2722019c9219e56fe8fdae600af403a39ca2b25d11aefba48f4b30e6a4ad5fe"}
+{"accion":"exec_start: /bin/sh -c wget -qO- http://127.0.0.1:8002/actuator/health || exit 1","instante_unix_ms":1796967312528,"execID":"a2722019c9219e56fe8fdae600af403a39ca2b25d11aefba48f4b30e6a4ad5fe"}
+{"accion":"exec_die","instante_unix_ms":1796967312609,"exitCode":"1","execID":"a2722019c9219e56fe8fdae600af403a39ca2b25d11aefba48f4b30e6a4ad5fe"}
+{"accion":"exec_create: /bin/sh -c wget -qO- http://127.0.0.1:8002/actuator/health || exit 1","instante_unix_ms":1796967317611,"execID":"532c12ca2a1ca9dc5787b4dde1398514d08e6695c85cc80a30b6d03dae6bc28a"}
+{"accion":"exec_start: /bin/sh -c wget -qO- http://127.0.0.1:8002/actuator/health || exit 1","instante_unix_ms":1796967317612,"execID":"532c12ca2a1ca9dc5787b4dde1398514d08e6695c85cc80a30b6d03dae6bc28a"}
+{"accion":"exec_die","instante_unix_ms":1796967317729,"exitCode":"1","execID":"532c12ca2a1ca9dc5787b4dde1398514d08e6695c85cc80a30b6d03dae6bc28a"}
+{"accion":"exec_create: /bin/sh -c wget -qO- http://127.0.0.1:8002/actuator/health || exit 1","instante_unix_ms":1796967322731,"execID":"453a29843d7ccb850c1df0ead078dc0e2cc2d76d37e8b831ef6a5ad1c7af975a"}
+{"accion":"exec_start: /bin/sh -c wget -qO- http://127.0.0.1:8002/actuator/health || exit 1","instante_unix_ms":1796967322732,"execID":"453a29843d7ccb850c1df0ead078dc0e2cc2d76d37e8b831ef6a5ad1c7af975a"}
+{"accion":"exec_die","instante_unix_ms":1796967322905,"exitCode":"0","execID":"453a29843d7ccb850c1df0ead078dc0e2cc2d76d37e8b831ef6a5ad1c7af975a"}
+{"accion":"health_status: healthy","instante_unix_ms":1796967322906}

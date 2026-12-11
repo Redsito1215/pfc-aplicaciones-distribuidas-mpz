@@ -1,0 +1,6 @@
+repeticion,orden_sigterm_utc,confirmacion_sigterm_ms,primer_http_caida,latencia_caida_ms,primer_http_200_ms,healthy_ms,reinicios_servicio,reinicios_bd
+1,2026-12-11T05:33:57.237Z,213,503,11,14166,17031,1,0
+2,2026-12-11T05:34:14.703Z,232,503,8,13414,17027,1,0
+3,2026-12-11T05:34:32.102Z,205,503,8,14008,16865,1,0
+4,2026-12-11T05:34:49.350Z,202,503,10,13412,16719,1,0
+5,2026-12-11T05:35:06.424Z,210,503,7,13627,16884,1,0

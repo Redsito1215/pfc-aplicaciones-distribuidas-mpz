@@ -1,0 +1,47 @@
+\subsection{B2. Caída del proceso del microservicio}
+
+El 11 de diciembre de 2026 se midieron cinco interrupciones con una sola
+réplica. Se consultó la misma solicitud sintética mediante GET autenticado
+a través de Nginx. Cada repetición comenzó con HTTP 200 y estado
+\texttt{healthy}. Se envió \texttt{SIGTERM} al PID 1 desde el contenedor,
+de modo que Java pudo cerrar ordenadamente. PostgreSQL permaneció activo
+durante las cinco pruebas.
+
+\begin{center}
+\small
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+Prueba & Primer HTTP & Latencia (ms) & Hasta HTTP 200 (s) & Hasta \texttt{healthy} (s) & Reinicios \\
+\midrule
+1 & 503 & 11 & 14,166 & 17,031 & 1 \\
+2 & 503 & 8 & 13,414 & 17,027 & 1 \\
+3 & 503 & 8 & 14,008 & 16,865 & 1 \\
+4 & 503 & 10 & 13,412 & 16,719 & 1 \\
+5 & 503 & 7 & 13,627 & 16,884 & 1 \\
+\midrule
+Media & -- & 8,8 & 13,725 & 16,905 & 1 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{Recuperación observada.} El primer fallo que devolvió Nginx fue
+HTTP 503 en las cinco pruebas, con latencias de 7 a 11 ms. Los eventos
+de Docker registraron cinco salidas con código 143 y un arranque
+automático entre 440 y 500 ms después de cada salida. El contador
+del microservicio aumentó una vez por repetición con
+\texttt{restart: unless-stopped}~\cite{compose}. PostgreSQL no se reinició.
+
+\textbf{Comparación con la hipótesis.} Se observó el HTTP 503 rápido y el
+reinicio automático previstos. El primer HTTP 200 llegó entre
+13,412 y 14,166 s después de ordenar la señal, antes del intervalo
+previsto de 20 a 30 s. El estado \texttt{healthy} se observó entre
+16,719 y 17,031 s, antes de los 40 s estimados.
+
+\textbf{Alcance y reproducción.} El escenario mide una terminación
+por \texttt{SIGTERM} con la base disponible. Los resultados describen
+una réplica, una petición secuencial y el equipo de prueba. El instante
+del primer HTTP 200 depende del intervalo de sondeo y el de
+\texttt{healthy}, del chequeo de Docker. El script
+\archivo{experimentos/B2/medir-servicio.mjs} conserva la metodología.
+Los CSV, eventos, logs y datos del entorno están en
+\archivo{experimentos/B2/evidencias/servicio/}.

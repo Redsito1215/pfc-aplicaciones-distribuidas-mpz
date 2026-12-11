@@ -1,0 +1,16 @@
+{
+  "commit": "d9bd1c869aefef06acfb8feeecaf7c8bef97852d",
+  "motor": "29.9.3",
+  "compose": "5.7.0",
+  "node": "v26.1.0",
+  "cpu_logicas_docker": 16,
+  "ram_docker_bytes": 7981838336,
+  "replicas": 1,
+  "imagenes": {
+    "resource-service": "sha256:b90ae8a4f5e73e316e018f921b786fb507d39abdcdcf454b523593f971024c7a",
+    "bd-solicitudes": "sha256:a0aa83bb6b608d6d3471e79745b6be0fd25f09d1ae6a2ad87bb4b0074816ffbf",
+    "gateway": "sha256:a8b39bd9cf0f83869a2162827a0caf6137ddf759d50a171451b335cecc87d236"
+  },
+  "senal": "SIGTERM",
+  "espera_entre_sondeos_ms": 250
+}

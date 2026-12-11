@@ -1,0 +1,42 @@
+{
+  "inicio_utc": "2026-12-11T05:11:03.778Z",
+  "solicitudes": 500,
+  "concurrencia": 20,
+  "calentamiento": 100,
+  "hey": "williamyeh/hey@sha256:6e63ae9c5801204cf7abe22c9ddf82d1bcbc7140ffd206a9bd83a8a643dcd6f2",
+  "fases": [
+    [
+      1,
+      1
+    ],
+    [
+      3,
+      1
+    ],
+    [
+      3,
+      2
+    ],
+    [
+      1,
+      2
+    ],
+    [
+      1,
+      3
+    ],
+    [
+      3,
+      3
+    ]
+  ],
+  "imagenes": {
+    "gateway": "sha256:a8b39bd9cf0f83869a2162827a0caf6137ddf759d50a171451b335cecc87d236",
+    "bd-solicitudes": "sha256:a0aa83bb6b608d6d3471e79745b6be0fd25f09d1ae6a2ad87bb4b0074816ffbf",
+    "resource-service": "sha256:b0745c60aa770bf7efcf1ababbbaa6e7fc3c3bd09896c65d50a6473707c850fc"
+  },
+  "entorno": "Docker 29.9.3, linux/x86_64, CPU lógicas: 16, RAM (bytes): 7981838336",
+  "compose": "5.7.0",
+  "fin_utc": "2026-12-11T05:13:36.931Z",
+  "commit_servicio": "f56da5eb85fb7e752cf4c711427766e778feb315"
+}

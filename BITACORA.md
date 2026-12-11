@@ -48,3 +48,9 @@
 
 - Responsable del bloque de documentación: Steven Pozo. Se preparó la comparación de las seis mediciones publicadas por Melanie Muñoz, se agregó el script que genera la tabla a partir del CSV y se documentaron los pasos de reproducción en el README.
 - Se usó asistencia de IA para calcular y revisar el resumen y preparar la documentación.
+
+## 11/12/2026 · Ejecución de B3
+
+- Melanie Muñoz ejecutó tres pruebas con una réplica y tres con tres réplicas, con 500 solicitudes autenticadas y 20 clientes concurrentes por prueba.
+- Se verificaron 3 000 respuestas HTTP 200 y el reparto del gateway entre las tres instancias. Se publicaron el gráfico y los CSV del [experimento B3](experimentos/B3/README.md).
+- Se usó Codex para ajustar el script de carga, automatizar las mediciones y preparar el análisis.

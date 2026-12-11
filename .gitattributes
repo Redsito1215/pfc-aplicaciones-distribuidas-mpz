@@ -1,3 +1,7 @@
 *.pdf binary
 *.png binary
 *.drawio text eol=lf
+/SHA256SUMS text eol=lf
+/data/b1-*.csv -text
+/data/b3/** -text
+/experimentos/B2/evidencias/** -text

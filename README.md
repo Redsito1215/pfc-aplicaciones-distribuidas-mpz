@@ -22,6 +22,25 @@ python analysis/resumen_b1.py data/b1-d85e54d901e7.csv
 
 [Resultados de B1](experimentos/B1/resultados.md) · [CSV original](data/b1-d85e54d901e7.csv)
 
+## GA-SUM-03 · Informe final
+
+- [Informe final PDF](docs/ga-sum-03-informe.pdf) y [fuente LaTeX](ga-sum-03.tex).
+- [B2, recuperación de PostgreSQL](experimentos/B2/resultados.md) y [B3, carga y escalado](experimentos/B3/README.md).
+- [PDF de entrega de una página para el SGA](docs/entrega-sga.pdf).
+
+Desde la raíz de un clon limpio, con pdfLaTeX y una distribución TeX Live
+o MiKTeX que incluya `babel-spanish`, `lmodern`, `microtype` y los
+paquetes de gráficos, tablas e hipervínculos de la fuente:
+
+```text
+pdflatex -interaction=nonstopmode -halt-on-error ga-sum-03.tex
+pdflatex -interaction=nonstopmode -halt-on-error ga-sum-03.tex
+```
+
+El PDF recompilado queda en la raíz. El PDF publicado está en `docs/`.
+Desde la raíz, con Git Bash o GNU Coreutils, verifica los CSV, logs,
+metadatos, el gráfico y los PDF de GA-SUM-03 con `sha256sum -c SHA256SUMS`.
+
 ## Documentos
 
 - [Informe integrado](docs/form-tl-02.pdf).

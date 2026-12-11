@@ -1,0 +1,204 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.05cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[spanish,es-nodecimaldot,es-nolayout]{babel}
+\usepackage{lmodern,microtype}
+\usepackage{booktabs,tabularx,graphicx,xcolor}
+\usepackage[hidelinks]{hyperref}
+
+\definecolor{azul}{HTML}{17476C}
+\newcommand{\archivo}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\repo}{https://github.com/Redsito1215/pfc-aplicaciones-distribuidas-mpz}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{2em}
+\hypersetup{pdftitle={GA-SUM-03 - Informe final del equipo MPZ},pdfauthor={Equipo MPZ}}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+
+\begin{document}
+{\color{azul}\bfseries UNIVERSIDAD TÉCNICA ESTATAL DE QUEVEDO}\par
+Aplicaciones Distribuidas (ISR-701) \hfill 11 de diciembre de 2026
+\vspace{6mm}
+
+{\color{azul}\Huge\bfseries GA-SUM-03}\par
+{\Large\bfseries API, contenedores y evaluación experimental}\par
+Sistema de gestión de pre-sustentaciones · Equipo MPZ
+\vspace{2mm}
+
+Melanie Michelle Muñoz Vera · Steven Fernando Pozo Castillo\par
+Angel Daniel Zambrano Yong
+\vspace{3mm}
+\hrule
+\vspace{3mm}
+
+\textbf{Resumen.} La API de Solicitudes se verificó en Docker con 12 peticiones y
+16 comprobaciones de Newman. La imagen multietapa ocupó un \(68{,}39\)~\% menos
+(B1). Tras restablecer PostgreSQL, la API volvió a responder en 7,498 s en
+promedio y se recuperó en las cinco pruebas sin reiniciar el servicio (B2).
+Con la carga evaluada, el rendimiento medio pasó de 601,98 a 287,37
+solicitudes/s al escalar de una a tres réplicas (B3).
+
+\section{Servicio y despliegue}
+El cliente llega a Nginx por el puerto 8080. El gateway resuelve el nombre de
+\archivo{resource-service} en la red interna de Docker y reenvía las peticiones
+al servicio en el puerto 8002. El servicio usa Java 21, Spring Boot y HikariCP
+y se conecta a PostgreSQL 16 en una red de datos separada. Un volumen conserva
+los registros. Portainer se ofrece localmente para inspección. Docker
+consulta \archivo{/actuator/health} y el gateway expone \archivo{/salud}.
+
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{@{}p{.14\linewidth}p{.43\linewidth}X@{}}
+\toprule
+Método & Ruta protegida & Respuesta correcta \\
+\midrule
+POST & \archivo{/api/solicitudes} & 201 con identificador y cabecera \texttt{Location} \\
+GET & \texttt{/api/solicitudes/\{id\}} & 200 con la solicitud propia \\
+PUT & \texttt{/api/solicitudes/\{id\}} & 200 con los datos actualizados \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+Las tres operaciones validan JWT con HS256 y controlan el acceso por titular.
+Newman verificó persistencia, HTTP 401 sin token o con token inválido,
+HTTP 404 para solicitudes ajenas o inexistentes y HTTP 400 para datos
+inválidos. El contrato y las pruebas se conservan en \archivo{openapi.yaml}
+y \archivo{postman/collection.json}. Véase la especificación JWT~\cite{jwt}.
+
+\textbf{Entorno.} Windows 11, AMD Ryzen 7 5700U, Docker Desktop con motor Linux
+29.9.3 y Compose 5.7.0. El motor reportó 16 CPU lógicas y 7,43 GiB de RAM.
+Se usaron registros sintéticos y una base compartida por las réplicas de B3.
+
+\textbf{Hipótesis registradas.} B1 preveía una reducción de tamaño de al menos
+\(50\)~\% y un arranque similar. B2 preveía recuperación automática y HTTP
+503 en torno a 5 s. B3 preveía entre 1,5 y 2 veces el rendimiento y una caída
+del p95 de entre \(30\)~\% y \(50\)~\%. El registro previo está en
+\archivo{docs/hipotesis.md}.
+
+\clearpage
+\section{Resultados de B1 y B2}
+\subsection{B1. Construcción y arranque}
+Se construyó el mismo JAR en una imagen de una etapa y en una multietapa
+con tres repeticiones por variante. La reconstrucción con caché se inició
+tras cambiar un comentario en una copia temporal. El arranque se midió
+hasta el primer estado \texttt{healthy}, con PostgreSQL disponible.
+La construcción multietapa separa las dependencias de compilación del
+entorno de ejecución~\cite{dockerbuild}.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Métrica (promedio de tres pruebas) & Una etapa & Multietapa & Reducción \\
+\midrule
+Tamaño (MB decimales) & 1\,128,06 & 356,59 & 68,39~\% \\
+Construcción sin caché (s) & 91,29 & 73,46 & 19,52~\% \\
+Construcción con caché (s) & 36,85 & 19,64 & 46,70~\% \\
+Arranque hasta \texttt{healthy} (s) & 17,13 & 16,95 & 1,05~\% \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+La reducción de tamaño superó la hipótesis. Ambas variantes se beneficiaron
+de la caché. La diferencia media de arranque fue de 0,18 s. La variación de
+compilación y el intervalo del chequeo de salud limitan la interpretación
+de las diferencias de tiempo. El CSV original contiene seis filas.
+
+\input{docs/melanie-b2.tex}
+
+\textbf{Alcance de B2.} Las cinco repeticiones corresponden a la caída de
+PostgreSQL. La hipótesis sobre la interrupción del proceso del propio
+microservicio queda sin evaluar. Se distingue el primer HTTP 200 del
+momento en que Docker vuelve a observar \texttt{healthy}~\cite{compose}.
+
+\clearpage
+\section{B3. Escalado de una a tres réplicas}
+Se ejecutaron tres repeticiones por configuración, cada una con 500
+consultas GET autenticadas y 20 clientes concurrentes. Se usó el mismo
+registro y la misma imagen, con 100 peticiones de calentamiento por prueba.
+El orden entre configuraciones fue 1--3, 3--1 y 1--3.
+Nginx opera con una caché DNS de 5 s~\cite{nginx}.
+El rendimiento se calcula entre el primer envío y la última finalización.
+El p95 se calcula por prueba con el método del rango más próximo.
+
+\begin{center}
+\small
+\begin{tabular}{@{}rr|rr|rr@{}}
+\toprule
+& & \multicolumn{2}{c|}{1 réplica} & \multicolumn{2}{c}{3 réplicas} \\
+Prueba & Peticiones por variante & sol/s & p95 (ms) & sol/s & p95 (ms) \\
+\midrule
+1 & 500 & 476,42 & 59,20 & 249,18 & 135,20 \\
+2 & 500 & 547,29 & 52,20 & 337,52 & 104,90 \\
+3 & 500 & 782,23 & 34,50 & 275,42 & 134,20 \\
+\midrule
+Media & 500 & 601,98 & 48,63 & 287,37 & 124,77 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{center}
+\includegraphics[width=\linewidth]{docs/b3-comparacion.png}\par
+{\small Figura 1. Rendimiento y latencia p95 por repetición.}
+\end{center}
+
+Las 3\,000 peticiones medidas devolvieron HTTP 200. En las pruebas con
+tres réplicas, cada instancia atendió entre 152 y 180 peticiones por
+repetición. Al escalar a tres réplicas, el rendimiento medio cayó un
+\(52{,}3\)~\% y el p95 medio subió a 2,57 veces el de una réplica.
+La hipótesis de mejora no se cumplió bajo esta carga. Las pruebas duraron
+entre 0,64 y 2,01 s. Cliente, gateway, réplicas y base compartieron el
+mismo motor de Docker. Atribuir la diferencia a un componente concreto
+requiere medir recursos y prolongar las pruebas.
+
+\clearpage
+\section{Conclusiones y reproducción}
+\begin{itemize}
+\item \textbf{B1.} Se conserva la imagen multietapa por el ahorro de
+      771,48 MB medios y el arranque comparable.
+\item \textbf{B2.} Se recuperó el servicio automáticamente en las cinco
+      caídas de la base. La detección mediante el chequeo de salud tardó
+      de 61,157 a 67,380 s y superó los 50 s previstos.
+\item \textbf{B3.} Una réplica sostuvo mayor rendimiento y menor p95 en
+      este escenario. El reparto verificado confirma que las tres
+      instancias participaron en la medición.
+\end{itemize}
+
+El \href{\repo}{repositorio MPZ} incluye Compose, Dockerfiles, colección
+Postman y guías de reproducción. Se conservan los datos de B1 en
+\archivo{data/}, los sondeos y logs de B2 en
+\archivo{experimentos/B2/evidencias/} y los CSV con el entorno de B3 en
+\archivo{data/b3/}. \archivo{SHA256SUMS} permite verificar los archivos de
+evidencia y los PDF incluidos. El README describe el orden de compilación.
+
+\section{Aportes y uso de IA}
+\begin{tabularx}{\linewidth}{@{}p{.245\linewidth}X@{}}
+\toprule
+Integrante & Aportes registrados en el repositorio \\
+\midrule
+Melanie Muñoz & API, JWT, OpenAPI y Postman. Ejecución y publicación de B1, B2 y B3. Integración y verificación del informe. \\
+Steven Pozo & Dockerfiles, Compose y preparación de B1. Análisis reproducible de B1 y documentación de despliegue. \\
+Angel Zambrano & Hipótesis previas, configuración del gateway Nginx y preparación del script inicial de carga de B3. \\
+\bottomrule
+\end{tabularx}
+
+\textbf{Uso de IA.} El equipo registró asistencia de Codex y Claude para
+preparar código, configuración, scripts y documentación. Las cifras
+provienen de las ejecuciones registradas en los CSV. El análisis se
+contrastó con esos archivos y el informe se compiló y revisó en PDF.
+
+\begin{thebibliography}{9}
+\small
+\bibitem{jwt} M. Jones, J. Bradley y N. Sakimura, \emph{JSON Web Token (JWT)},
+RFC 7519, 2015. \href{https://www.rfc-editor.org/rfc/rfc7519}{RFC Editor}.
+\bibitem{dockerbuild} Docker, \emph{Multi-stage builds}.
+\href{https://docs.docker.com/build/building/multi-stage/}{Docker Docs}.
+\bibitem{compose} Docker, \emph{Services}.
+\href{https://docs.docker.com/reference/compose-file/services/}{Compose file reference}.
+\bibitem{nginx} Nginx, \emph{ngx\_http\_core\_module, resolver}.
+\href{https://nginx.org/en/docs/http/ngx_http_core_module.html#resolver}{Nginx documentation}.
+\end{thebibliography}
+\end{document}

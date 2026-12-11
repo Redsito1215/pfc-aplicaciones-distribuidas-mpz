@@ -25,7 +25,8 @@ python analysis/resumen_b1.py data/b1-d85e54d901e7.csv
 ## GA-SUM-03 · Informe final
 
 - [Informe final PDF](docs/ga-sum-03-informe.pdf) y [fuente LaTeX](ga-sum-03.tex).
-- [B2, recuperación de PostgreSQL y del microservicio](experimentos/B2/resultados.md) y [B3, carga y escalado](experimentos/B3/README.md).
+- B2, recuperación de PostgreSQL y del microservicio. [Resultados](experimentos/B2/resultados.md) y [pasos de reproducción](experimentos/B2/metodologia.md).
+- B3, carga y escalado. [Pasos de reproducción y resultados](experimentos/B3/README.md).
 - [PDF de entrega de una página para el SGA](docs/entrega-sga.pdf).
 
 Desde la raíz de un clon limpio, con pdfLaTeX y una distribución TeX Live

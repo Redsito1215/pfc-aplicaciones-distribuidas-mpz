@@ -54,3 +54,9 @@
 - Melanie Muñoz ejecutó tres pruebas con una réplica y tres con tres réplicas, con 500 solicitudes autenticadas y 20 clientes concurrentes por prueba.
 - Se verificaron 3 000 respuestas HTTP 200 y el reparto del gateway entre las tres instancias. Se publicaron el gráfico y los CSV del [experimento B3](experimentos/B3/README.md).
 - Se usó Codex para ajustar el script de carga, automatizar las mediciones y preparar el análisis.
+
+## 11/12/2026 · Revisión de despliegue y reproducción
+
+- Responsable del bloque: Steven Pozo. Se actualizó la guía para desplegar desde un clon limpio y se enlazaron los pasos de reproducción de B2 y B3 desde el README.
+- Se verificaron los 21 archivos de SHA256SUMS en la revisión 542a0f3. Queda pendiente ejecutar el arranque desde el clon limpio en un equipo con Docker y guardar evidencia.
+- Se usó asistencia de IA para revisar y actualizar la documentación.

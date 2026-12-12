@@ -29,11 +29,15 @@ python analysis/resumen_b1.py data/b1-d85e54d901e7.csv
 - B3, carga y escalado. [Pasos de reproducción y resultados](experimentos/B3/README.md).
 - [PDF de entrega de una página para el SGA](docs/entrega-sga.pdf).
 
-Desde la raíz de un clon limpio, con pdfLaTeX y una distribución TeX Live
-o MiKTeX que incluya `babel-spanish`, `lmodern`, `microtype` y los
-paquetes de gráficos, tablas e hipervínculos de la fuente:
+Desde la raíz de un clon limpio, con pdfLaTeX, Biber y una distribución
+TeX Live o MiKTeX que incluya `babel-spanish`, `lmodern`, `microtype`,
+`biblatex`, `biblatex-ieee`, `csquotes` y los paquetes de gráficos, tablas
+e hipervínculos de la fuente. Las referencias están en
+`docs/referencias-ga-sum-03.bib`:
 
 ```text
+pdflatex -interaction=nonstopmode -halt-on-error ga-sum-03.tex
+biber ga-sum-03
 pdflatex -interaction=nonstopmode -halt-on-error ga-sum-03.tex
 pdflatex -interaction=nonstopmode -halt-on-error ga-sum-03.tex
 ```

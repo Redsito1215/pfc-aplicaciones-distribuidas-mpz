@@ -6,6 +6,9 @@
 \usepackage{lmodern,microtype}
 \usepackage{booktabs,tabularx,graphicx,xcolor}
 \usepackage[hidelinks]{hyperref}
+\usepackage{csquotes}
+\usepackage[backend=biber,style=ieee]{biblatex}
+\addbibresource{docs/referencias-ga-sum-03.bib}
 
 \definecolor{azul}{HTML}{17476C}
 \newcommand{\archivo}[1]{\texttt{\detokenize{#1}}}
@@ -66,7 +69,7 @@ Las tres operaciones validan JWT con HS256 y controlan el acceso por titular.
 Newman verificó persistencia, HTTP 401 sin token o con token inválido,
 HTTP 404 para solicitudes ajenas o inexistentes y HTTP 400 para datos
 inválidos. El contrato y las pruebas se conservan en \archivo{openapi.yaml}
-y \archivo{postman/collection.json}. Véase la especificación JWT~\cite{jwt}.
+y \archivo{postman/collection.json}.
 
 \textbf{Entorno.} Windows 11, AMD Ryzen 7 5700U, Docker Desktop con motor Linux
 29.9.3 y Compose 5.7.0. El motor reportó 16 CPU lógicas y 7,43 GiB de RAM.
@@ -79,6 +82,26 @@ del p95 de entre \(30\)~\% y \(50\)~\%. El registro previo está en
 \archivo{docs/hipotesis.md}.
 
 \clearpage
+\section{Hipótesis previas}
+Las hipótesis se escribieron antes de medir y están en
+\archivo{docs/hipotesis.md} (commit \texttt{ae0b45e}, 10/12/2026).
+\begin{itemize}
+\item \textbf{B1.} La imagen multietapa pesaría al menos un 50~\% menos,
+      porque no lleva Maven, el JDK completo ni el código fuente. Sin
+      caché, las dos construcciones tardarían parecido; con caché, las dos
+      serían más rápidas porque el \texttt{pom.xml} se copia
+      primero~\cite{reis2022docker}. El arranque sería casi igual, porque
+      se ejecuta el mismo \texttt{.jar}.
+\item \textbf{B2.} Al caer la base, el gateway cortaría a los 5~s y
+      respondería 503, y el contenedor pasaría a \texttt{unhealthy} unos
+      50~s después, sin reiniciarse~\cite{hanada2025timeout,observabilidad2022}.
+      Al matar el proceso con \texttt{kill 1}, Docker lo reiniciaría y la
+      API volvería en 20 a 30~s.
+\item \textbf{B3.} Con 3 réplicas, las solicitudes por segundo subirían
+      entre 1,5 y 2 veces y el p95 bajaría entre 30 y 50~\%, sin llegar al
+      triple porque las réplicas comparten CPU y base de datos.
+\end{itemize}
+
 \section{Resultados de B1 y B2}
 \subsection{B1. Construcción y arranque}
 Se construyó el mismo JAR en una imagen de una etapa y en una multietapa
@@ -152,6 +175,22 @@ entre 0,64 y 2,01 s. Cliente, gateway, réplicas y base compartieron el
 mismo motor de Docker. Atribuir la diferencia a un componente concreto
 requiere medir recursos y prolongar las pruebas.
 
+\subsection{Discusión de B3}
+La hipótesis no se cumplió. Se esperaba que con 3 réplicas el sistema
+fuera más rápido, pero bajó de unas 602 a unas 287 solicitudes por
+segundo, y el p95 subió de 49 a 125~ms aproximadamente. Nginx sí repartió
+bien, unas 170 solicitudes a cada réplica, así que el balanceador no fue
+el problema~\cite{lee2021balanceador}. Lo más probable es que fueran tres
+procesos Java compitiendo por la misma CPU; además, cada prueba duró unos
+2~s y solo tuvo 100 peticiones de calentamiento, así que es posible que la
+JVM no llegara a optimizar el código. Las tres réplicas también usaban la
+misma base de datos. Estas causas no se midieron por separado: medir CPU y
+memoria por contenedor y alargar las pruebas permitiría
+confirmarlas~\cite{meijer2024patrones,hammad2025sobrecarga}. Por eso el
+equipo deja una sola réplica mientras todo esté en una máquina, y
+escalaría cuando haya más máquinas o más carga de la que aguanta una
+sola.
+
 \clearpage
 \section{Conclusiones y reproducción}
 \begin{itemize}
@@ -179,7 +218,7 @@ Integrante & Aportes registrados en el repositorio \\
 \midrule
 Melanie Muñoz & API, JWT, OpenAPI y Postman. Ejecución y publicación de B1, B2 y B3. Integración y verificación del informe. \\
 Steven Pozo & Dockerfiles, Compose y preparación de B1. Análisis reproducible de B1 y documentación de despliegue. \\
-Angel Zambrano & Hipótesis previas, configuración del gateway Nginx y preparación del script inicial de carga de B3. \\
+Angel Zambrano & Hipótesis previas, configuración del gateway Nginx y script inicial de carga de B3. Referencias con DOI en biblatex, sección de hipótesis y discusión de B3. \\
 \bottomrule
 \end{tabularx}
 
@@ -188,15 +227,5 @@ preparar código, configuración, scripts y documentación. Las cifras
 provienen de las ejecuciones registradas en los CSV. El análisis se
 contrastó con esos archivos y el informe se compiló y revisó en PDF.
 
-\begin{thebibliography}{9}
-\small
-\bibitem{jwt} M. Jones, J. Bradley y N. Sakimura, \emph{JSON Web Token (JWT)},
-RFC 7519, 2015. \href{https://www.rfc-editor.org/rfc/rfc7519}{RFC Editor}.
-\bibitem{dockerbuild} Docker, \emph{Multi-stage builds}.
-\href{https://docs.docker.com/build/building/multi-stage/}{Docker Docs}.
-\bibitem{compose} Docker, \emph{Services}.
-\href{https://docs.docker.com/reference/compose-file/services/}{Compose file reference}.
-\bibitem{nginx} Nginx, \emph{ngx\_http\_core\_module, resolver}.
-\href{https://nginx.org/en/docs/http/ngx_http_core_module.html#resolver}{Nginx documentation}.
-\end{thebibliography}
+\printbibliography
 \end{document}

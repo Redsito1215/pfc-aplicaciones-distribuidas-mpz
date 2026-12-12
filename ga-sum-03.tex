@@ -191,6 +191,27 @@ equipo deja una sola réplica mientras todo esté en una máquina, y
 escalaría cuando haya más máquinas o más carga de la que aguanta una
 sola.
 
+\section{Relación con los conceptos de la unidad}
+El cliente solo conoce \texttt{localhost:8080}, la dirección del gateway
+Nginx. No sabe cuántas réplicas del servicio hay, en qué contenedor corre
+cada una ni qué IP tienen dentro de la red de Docker, y tampoco ve que los
+datos están en un contenedor PostgreSQL aparte, en una red interna. Para él
+todo es un solo sistema: es la transparencia de replicación y de ubicación.
+
+Cuando el servicio se cae y Docker lo levanta solo por
+\texttt{restart: unless-stopped}, hay transparencia de fallos, porque el
+sistema se recupera sin que nadie intervenga. Con una sola réplica es
+parcial: mientras Java arranca (13,7~s en promedio en B2), el cliente
+recibe el 503 del gateway y se da cuenta de que algo pasó.
+
+Con 3 réplicas eso cambia. Si una se cae, Nginx puede mandar las
+peticiones a las otras dos y el cliente casi no lo nota mientras Docker
+levanta la que falló; este caso no se midió en la práctica. En una sola
+máquina las réplicas no dieron más velocidad, como se vio en B3, pero el
+sistema aguanta mejor que se caiga una. El riesgo que queda es la base:
+las tres réplicas usan la misma \texttt{bd-solicitudes}, así que si esa se
+cae, fallan las tres juntas.
+
 \clearpage
 \section{Conclusiones y reproducción}
 \begin{itemize}

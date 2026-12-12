@@ -15,7 +15,7 @@ Para el análisis se necesita Python y Matplotlib.
 ```powershell
 node experimentos/B3/medir.mjs data/b3-nueva
 python -m pip install matplotlib==3.10.8
-python experimentos/B3/analizar.py data/b3-nueva docs/b3-nueva.png
+python analysis/analizar_b3.py data/b3-nueva analysis/b3-nueva.png analysis/b3-nueva.tex
 ```
 
 El programa inicia un proyecto Compose local con un nombre propio y
@@ -31,10 +31,12 @@ finalización registradas en el CSV de `hey`. El p95 usa el rango más
 cercano. El archivo `reparto.csv` cuenta los HTTP 200 por réplica según
 Nginx y permite comprobar que se usaron todas las réplicas configuradas.
 
+La tabla del informe se genera con este mismo script usando los CSV de `data/b3/`.
+
 ## Evidencias
 
 - [CSV originales, resumen, reparto y entorno](../../data/b3/)
-- [Comparación de rendimiento y p95](../../docs/b3-comparacion.png)
+- [Comparación de rendimiento y p95](../../analysis/b3-comparacion.png)
 
 ## Resultados del 11 de diciembre de 2026
 

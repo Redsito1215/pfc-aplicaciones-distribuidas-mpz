@@ -1,6 +1,6 @@
 # API de Solicitudes MPZ
 
-El contrato de GA-SUM-03 está en [openapi.yaml](../openapi.yaml). Las operaciones usan UUID y requieren un JWT firmado con HS256, con emisor `mpz`, audiencia `solicitudes`, sujeto `sub` y fecha de expiración.
+El contrato de GA-SUM-03 está en [openapi.yaml](api/openapi.yaml). Las operaciones usan UUID y requieren un JWT firmado con HS256, con emisor `mpz`, audiencia `solicitudes`, sujeto `sub` y fecha de expiración.
 
 | Operación | Ruta | Respuesta |
 |---|---|---|

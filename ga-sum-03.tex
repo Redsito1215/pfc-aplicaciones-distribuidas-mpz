@@ -7,6 +7,8 @@
 \usepackage{booktabs,tabularx,graphicx,xcolor}
 \usepackage[hidelinks]{hyperref}
 \usepackage{csquotes}
+\usepackage{tikz}
+\usetikzlibrary{babel}
 \usepackage[backend=biber,style=ieee]{biblatex}
 \addbibresource{docs/referencias-ga-sum-03.bib}
 
@@ -31,8 +33,11 @@ Aplicaciones Distribuidas (ISR-701) \hfill 11 de diciembre de 2026
 Sistema de gestión de pre-sustentaciones · Equipo MPZ
 \vspace{2mm}
 
-Melanie Michelle Muñoz Vera · Steven Fernando Pozo Castillo\par
-Angel Daniel Zambrano Yong
+Melanie Michelle Muñoz Vera · API, pruebas y mediciones\par
+Steven Fernando Pozo Castillo · Docker, despliegue y análisis de B1\par
+Angel Daniel Zambrano Yong · Gateway, hipótesis y referencias\par
+Repositorio del equipo\par
+\url{https://github.com/Redsito1215/pfc-aplicaciones-distribuidas-mpz}
 \vspace{3mm}
 \hrule
 \vspace{3mm}
@@ -68,8 +73,8 @@ PUT & \texttt{/api/solicitudes/\{id\}} & 200 con los datos actualizados \\
 Las tres operaciones validan JWT con HS256 y controlan el acceso por titular.
 Newman verificó persistencia, HTTP 401 sin token o con token inválido,
 HTTP 404 para solicitudes ajenas o inexistentes y HTTP 400 para datos
-inválidos. El contrato y las pruebas se conservan en \archivo{openapi.yaml}
-y \archivo{postman/collection.json}.
+inválidos. El contrato y las pruebas se conservan en \archivo{docs/api/openapi.yaml}
+y \archivo{docs/api/postman/collection.json}.
 
 \textbf{Entorno.} Windows 11, AMD Ryzen 7 5700U, Docker Desktop con motor Linux
 29.9.3 y Compose 5.7.0. El motor reportó 16 CPU lógicas y 7,43 GiB de RAM.
@@ -102,6 +107,9 @@ Las hipótesis se escribieron antes de medir y están en
       triple porque las réplicas comparten CPU y base de datos.
 \end{itemize}
 
+\input{docs/ga-sum-03-despliegue.tex}
+
+\clearpage
 \section{Resultados de B1 y B2}
 \subsection{B1. Construcción y arranque}
 Se construyó el mismo JAR en una imagen de una etapa y en una multietapa
@@ -147,23 +155,12 @@ El p95 se calcula por prueba con el método del rango más próximo.
 
 \begin{center}
 \small
-\begin{tabular}{@{}rr|rr|rr@{}}
-\toprule
-& & \multicolumn{2}{c|}{1 réplica} & \multicolumn{2}{c}{3 réplicas} \\
-Prueba & Peticiones por variante & sol/s & p95 (ms) & sol/s & p95 (ms) \\
-\midrule
-1 & 500 & 476,42 & 59,20 & 249,18 & 135,20 \\
-2 & 500 & 547,29 & 52,20 & 337,52 & 104,90 \\
-3 & 500 & 782,23 & 34,50 & 275,42 & 134,20 \\
-\midrule
-Media & 500 & 601,98 & 48,63 & 287,37 & 124,77 \\
-\bottomrule
-\end{tabular}
+\input{analysis/b3-tabla.tex}
 \end{center}
 
 \begin{center}
-\includegraphics[width=\linewidth]{docs/b3-comparacion.png}\par
-{\small Figura 1. Rendimiento y latencia p95 por repetición.}
+\includegraphics[width=\linewidth]{analysis/b3-comparacion.png}\par
+{\small Figura 2. Rendimiento y latencia p95 por repetición.}
 \end{center}
 
 Las 3\,000 peticiones medidas devolvieron HTTP 200. En las pruebas con
@@ -212,7 +209,6 @@ sistema aguanta mejor que se caiga una. El riesgo que queda es la base:
 las tres réplicas usan la misma \texttt{bd-solicitudes}, así que si esa se
 cae, fallan las tres juntas.
 
-\clearpage
 \section{Conclusiones y reproducción}
 \begin{itemize}
 \item \textbf{B1.} Se conserva la imagen multietapa por el ahorro de
@@ -227,7 +223,7 @@ cae, fallan las tres juntas.
 
 El \href{\repo}{repositorio MPZ} incluye Compose, Dockerfiles, colección
 Postman y guías de reproducción. Se conservan los datos de B1 en
-\archivo{data/}, los sondeos y logs de B2 en
+\archivo{data/}, los CSV de B2 en \archivo{data/b2/}, sus logs en
 \archivo{experimentos/B2/evidencias/} y los CSV con el entorno de B3 en
 \archivo{data/b3/}. \archivo{SHA256SUMS} permite verificar los archivos de
 evidencia y los PDF incluidos. El README describe el orden de compilación.
@@ -237,9 +233,9 @@ evidencia y los PDF incluidos. El README describe el orden de compilación.
 \toprule
 Integrante & Aportes registrados en el repositorio \\
 \midrule
-Melanie Muñoz & API, JWT, OpenAPI y Postman. Ejecución y publicación de B1, B2 y B3. Integración y verificación del informe. \\
-Steven Pozo & Dockerfiles, Compose y preparación de B1. Análisis reproducible de B1 y documentación de despliegue. \\
-Angel Zambrano & Hipótesis previas, configuración del gateway Nginx y script inicial de carga de B3. Referencias con DOI en biblatex, sección de hipótesis y discusión de B3. \\
+Melanie Muñoz & API, JWT, OpenAPI y Postman. Ejecución y publicación de B1, B2 y B3. Integración y verificación del informe. \href{\repo/commit/30a38b940b9e053a6edc6396ea26bd58a7d72ff7}{API}, \href{\repo/commit/542a0f33f139bf25c72e52616174c4f336f94402}{B2}, \href{\repo/commit/eaf99329808ae1d9c044a4adcc5b00ac3bd4e5df}{B3}. \\
+Steven Pozo & Dockerfiles, Compose y preparación de B1. Análisis reproducible de B1 y documentación de despliegue. \href{\repo/commit/10f023427de3c2ec0b1c36bb016e9a5efa2a523e}{Docker}, \href{\repo/commit/fd6ccb037977e738ce419b13f1919d7e2240ba54}{B1}. \\
+Angel Zambrano & Hipótesis previas, configuración del gateway Nginx y script inicial de carga de B3. Referencias con DOI en biblatex, sección de hipótesis y discusión de B3. \href{\repo/commit/9ef9360cf2e54ede64e5842bde83c99b2fc6e30f}{Nginx}, \href{\repo/commit/47507cd888b6831617b9d9b95e42d5903d2be8a8}{Conceptos}, \href{\repo/commit/cd2a726b6f1ee50b001f18a618d07ccb309196e9}{Portainer}. \\
 \bottomrule
 \end{tabularx}
 
@@ -248,5 +244,6 @@ preparar código, configuración, scripts y documentación. Las cifras
 provienen de las ejecuciones registradas en los CSV. El análisis se
 contrastó con esos archivos y el informe se compiló y revisó en PDF.
 
+\clearpage
 \printbibliography
 \end{document}

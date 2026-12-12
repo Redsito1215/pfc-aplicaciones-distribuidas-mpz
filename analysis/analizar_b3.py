@@ -2,6 +2,7 @@ import csv
 import math
 import sys
 from collections import Counter
+from decimal import Decimal, ROUND_HALF_UP
 from pathlib import Path
 from statistics import mean
 
@@ -74,10 +75,42 @@ def graficar(pruebas, destino):
     plt.close(figura)
 
 
+def escribir_tabla(pruebas, destino):
+    def decimal(valor):
+        return format(Decimal(str(valor)).quantize(Decimal("0.01"), rounding=ROUND_HALF_UP), "f").replace(".", ",")
+
+    grupos = {replicas: [p for p in pruebas if p["replicas"] == replicas]
+              for replicas in (1, 3)}
+    lineas = [
+        r"% Generada por analysis/analizar_b3.py",
+        r"\begin{tabular}{@{}rr|rr|rr@{}}",
+        r"\toprule",
+        r"& & \multicolumn{2}{c|}{1 réplica} & \multicolumn{2}{c}{3 réplicas} \\",
+        r"Prueba & Peticiones por variante & sol/s & p95 (ms) & sol/s & p95 (ms) \\",
+        r"\midrule",
+    ]
+    for una, tres in zip(grupos[1], grupos[3], strict=True):
+        lineas.append(" & ".join([
+            str(una["repeticion"]), str(una["solicitudes"]),
+            *(decimal(p[metrica]) for p in (una, tres)
+              for metrica in ("solicitudes_s", "p95_ms")),
+        ]) + r" \\")
+    lineas += [
+        r"\midrule",
+        " & ".join(["Media", str(mean(p["solicitudes"] for p in grupos[1])),
+                    *(decimal(mean(p[metrica] for p in grupos[replicas]))
+                      for replicas in (1, 3) for metrica in ("solicitudes_s", "p95_ms"))]) + r" \\",
+        r"\bottomrule",
+        r"\end{tabular}",
+    ]
+    destino.write_text("\n".join(lineas) + "\n", encoding="utf-8", newline="\n")
+
+
+
 def main():
-    if len(sys.argv) != 3:
-        raise SystemExit("Uso: python experimentos/B3/analizar.py DIRECTORIO_DATOS GRAFICO.png")
-    carpeta, grafico = map(Path, sys.argv[1:])
+    if len(sys.argv) not in (3, 4):
+        raise SystemExit("Uso: python analysis/analizar_b3.py DIRECTORIO_DATOS GRAFICO.png [TABLA.tex]")
+    carpeta, grafico = map(Path, sys.argv[1:3])
     pruebas = [medir(carpeta / f"b3_replicas{replicas}_rep{repeticion}.csv", replicas, repeticion)
                for replicas in (1, 3) for repeticion in (1, 2, 3)]
     revisar_reparto(carpeta, pruebas)
@@ -86,6 +119,8 @@ def main():
         escritor.writeheader()
         escritor.writerows(pruebas)
     graficar(pruebas, grafico)
+    if len(sys.argv) == 4:
+        escribir_tabla(pruebas, Path(sys.argv[3]))
     for replicas in (1, 3):
         medidas = [prueba for prueba in pruebas if prueba["replicas"] == replicas]
         print(f"{replicas} replicas: {mean(p['solicitudes_s'] for p in medidas):.3f} sol/s, "

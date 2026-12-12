@@ -5,7 +5,7 @@ import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { setTimeout as esperar } from "node:timers/promises";
 import { parseEnv } from "node:util";
-import { tokenLocal } from "../../postman/token-local.mjs";
+import { tokenLocal } from "../../docs/api/postman/token-local.mjs";
 
 const [destino, proyecto = "mpz-b3-" + randomUUID().slice(0, 8)] = process.argv.slice(2);
 if (!destino || !/^mpz-b3-[a-z0-9-]+$/.test(proyecto)) {

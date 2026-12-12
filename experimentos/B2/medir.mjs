@@ -2,7 +2,7 @@ import { execFileSync } from "node:child_process";
 import { appendFileSync, mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { setTimeout as esperar } from "node:timers/promises";
-import { tokenLocal } from "../../postman/token-local.mjs";
+import { tokenLocal } from "../../docs/api/postman/token-local.mjs";
 
 const [proyecto, baseUrl, salida] = process.argv.slice(2);
 if (!proyecto || !baseUrl || !salida) {

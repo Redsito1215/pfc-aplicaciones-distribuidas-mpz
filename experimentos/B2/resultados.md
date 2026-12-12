@@ -16,7 +16,7 @@ El gateway devolvió inicialmente HTTP 503 en las cinco repeticiones, entre 5,00
 
 La medición respalda la hipótesis de recuperación automática y la predicción del HTTP 503 cercano a 5 s. Se observó `unhealthy` entre 61,157 y 67,380 s después de confirmar la detención de PostgreSQL, por encima de los 50 s previstos. Las marcas de estado dependen del intervalo del healthcheck y del momento del sondeo. Se midió la recuperación con una solicitud sintética y una réplica.
 
-[Resultados CSV](evidencias/resultados.csv) · [Sondeos HTTP y salud](evidencias/sondeos.csv) · [Logs con marcas UTC](evidencias/docker.log) · [Metodología](metodologia.md)
+[Resultados CSV](../../data/b2/resultados.csv) · [Sondeos HTTP y salud](../../data/b2/sondeos.csv) · [Logs con marcas UTC](evidencias/docker.log) · [Metodología](metodologia.md)
 
 ## Caída del proceso de Solicitudes
 
@@ -42,6 +42,6 @@ previstos. La salud se observó en 16,719 a 17,031 s, frente a los 40 s
 estimados. Son tiempos observados mediante sondeo y corresponden a la
 terminación ordenada de Java con una sola réplica.
 
-- [Resultados CSV](evidencias/servicio/resultados.csv) y [sondeos HTTP y salud](evidencias/servicio/sondeos.csv).
+- [Resultados CSV](../../data/b2/servicio/resultados.csv) y [sondeos HTTP y salud](../../data/b2/servicio/sondeos.csv).
 - [Eventos de Docker](evidencias/servicio/eventos.ndjson) y [logs del gateway y del servicio](evidencias/servicio/docker.log).
 - [Entorno](evidencias/servicio/entorno.json) y [metodología](metodologia.md#b2--caída-y-recuperación-del-microservicio).

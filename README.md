@@ -32,7 +32,7 @@ python analysis/resumen_b1.py data/b1-d85e54d901e7.csv
 Desde la raíz de un clon limpio, con pdfLaTeX, Biber y una distribución
 TeX Live o MiKTeX que incluya `babel-spanish`, `lmodern`, `microtype`,
 `biblatex`, `biblatex-ieee`, `csquotes` y los paquetes de gráficos, tablas
-e hipervínculos de la fuente. Las referencias están en
+e hipervínculos de la fuente, además de PGF/TikZ. Las referencias están en
 `docs/referencias-ga-sum-03.bib`:
 
 ```text
@@ -45,6 +45,16 @@ pdflatex -interaction=nonstopmode -halt-on-error ga-sum-03.tex
 El PDF recompilado queda en la raíz. El PDF publicado está en `docs/`.
 Desde la raíz, con Git Bash o GNU Coreutils, verifica los CSV, logs,
 metadatos, el gráfico y los PDF de GA-SUM-03 con `sha256sum -c SHA256SUMS`.
+
+### Capturas disponibles
+
+- [Proyecto Compose levantado](docs/capturas/angel-compose-ps.png).
+- [Vista del despliegue en Portainer](docs/capturas/angel-portainer.png).
+
+### Contrato y análisis
+
+- [OpenAPI](docs/api/openapi.yaml) y [colección de Postman](docs/api/postman/collection.json).
+- [CSV de B2](data/b2/) y [tabla LaTeX generada para B3](analysis/b3-tabla.tex).
 
 ## Documentos
 

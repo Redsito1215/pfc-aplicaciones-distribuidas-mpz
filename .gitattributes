@@ -4,4 +4,6 @@
 /SHA256SUMS text eol=lf
 /data/b1-*.csv -text
 /data/b3/** -text
+/data/b2/** -text
 /experimentos/B2/evidencias/** -text
+/analysis/b3-tabla.tex text eol=lf

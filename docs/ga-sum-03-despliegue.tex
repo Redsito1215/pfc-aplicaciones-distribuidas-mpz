@@ -1,0 +1,98 @@
+\section{Arquitectura desplegada}
+
+\begin{center}
+\begin{tikzpicture}[
+  contenedor/.style={draw=azul,fill=azul!6,rounded corners=3pt,
+    align=center,minimum height=10mm,text width=32mm,font=\small},
+  volumen/.style={draw=azul!68,rounded corners=2pt,densely dashed,
+    align=center,text width=34mm,font=\small,minimum height=9mm},
+  enlace/.style={->,thick,draw=azul},
+  etiqueta/.style={font=\footnotesize,align=center,fill=white,inner sep=2pt}
+]
+\node[contenedor] (cliente) at (0,0) {Cliente local};
+\node[contenedor] (nginx) at (5.2,0) {Gateway Nginx\\Redes pública e interna};
+\node[contenedor] (servicio) at (11,0) {Solicitudes\\Redes interna y de datos};
+\node[contenedor] (portainer) at (0,-3.2) {Portainer\\Red de monitoreo};
+\node[contenedor] (bd) at (11,-3.2) {PostgreSQL 16\\Red de datos};
+\node[volumen] (pvol) at (0,-5.1) {Volumen\\\texttt{datos-portainer}};
+\node[volumen] (docker) at (5.2,-3.2) {Socket del motor Docker};
+\node[volumen] (dbvol) at (11,-5.1) {Volumen\\\texttt{datos-solicitudes}};
+\draw[enlace] (cliente) -- node[etiqueta,above]{HTTP 8080} (nginx);
+\draw[enlace] (nginx) -- node[etiqueta,above]{HTTP 8002\\\texttt{interna}} (servicio);
+\draw[enlace] (servicio) -- node[etiqueta,right]{JDBC 5432\\\texttt{datos-solicitudes}} (bd);
+\draw[enlace] (cliente) -- node[etiqueta,right]{HTTPS 9443} (portainer);
+\draw[enlace] (portainer) -- node[etiqueta,above]{Montaje} (docker);
+\draw[enlace] (portainer) -- (pvol);
+\draw[enlace] (bd) -- (dbvol);
+\end{tikzpicture}\par
+{\small Figura 1. Contenedores, redes y volúmenes del proyecto Compose.}
+\end{center}
+
+Compose crea cuatro redes. \texttt{publica} conecta al gateway, que además
+comparte \texttt{interna} con Solicitudes. Solicitudes y PostgreSQL
+comparten \texttt{datos-solicitudes}. Ambas redes de comunicación entre
+contenedores tienen \texttt{internal: true}. Portainer usa \texttt{monitoreo}
+y consulta el motor a través de un montaje del socket. Compose publica los
+puertos del gateway y de Portainer en \texttt{127.0.0.1}. La base y
+Solicitudes usan puertos internos.
+
+La configuración base levanta una réplica. B3 cambia la cantidad de
+contenedores de Solicitudes a tres. Todos comparten la red interna del
+gateway y consultan la misma instancia PostgreSQL. Los dos volúmenes
+conservan los datos de PostgreSQL y la configuración de Portainer.
+
+\clearpage
+\section{Implementación}
+Los fragmentos muestran las líneas relevantes para la construcción y el arranque.
+
+\subsection{Dockerfile de Solicitudes}
+
+\begin{verbatim}
+FROM maven:3.9-eclipse-temurin-21 AS compilacion
+WORKDIR /app
+COPY pom.xml .
+RUN mvn -B -q dependency:go-offline
+COPY src ./src
+RUN mvn -B -q package -DskipTests
+FROM eclipse-temurin:21-jre-alpine
+COPY --from=compilacion /app/target/resource-service-2.0.0.jar app.jar
+USER app
+ENTRYPOINT ["java", "-XX:MaxRAMPercentage=75", "-jar", "app.jar"]
+\end{verbatim}
+
+\begin{enumerate}
+\setlength{\itemsep}{1pt}\setlength{\parsep}{1pt}
+\item Inicia la etapa de compilación con Maven y un JDK 21.
+\item Define \texttt{/app} como directorio de trabajo.
+\item Copia el manifiesto de dependencias.
+\item Descarga dependencias antes de copiar el código para reutilizar la caché.
+\item Incorpora el código fuente.
+\item Empaqueta el JAR sin ejecutar pruebas durante la construcción de la imagen.
+\item Abre la etapa de ejecución con un JRE 21 sobre Alpine.
+\item Copia solo el JAR compilado al directorio de trabajo de la segunda etapa.
+\item Ejecuta el servicio como el usuario \texttt{app}, creado en esa etapa.
+\item Inicia Java con el JAR y limita el heap al 75~\% de la memoria que reconoce la JVM.
+\end{enumerate}
+
+\subsection{Compose para Solicitudes}
+
+\begin{verbatim}
+resource-service:
+  build: ./src/resource-service
+  networks: [interna, datos-solicitudes]
+  depends_on:
+    bd-solicitudes:
+      condition: service_healthy
+  restart: unless-stopped
+\end{verbatim}
+
+\begin{enumerate}
+\setlength{\itemsep}{1pt}\setlength{\parsep}{1pt}
+\item Declara el servicio con el nombre interno que resuelve Nginx.
+\item Construye la imagen con el Dockerfile del proyecto.
+\item Conecta el servicio a la red del gateway y a la de PostgreSQL.
+\item Declara las dependencias de arranque.
+\item Identifica la instancia PostgreSQL como dependencia.
+\item Espera el estado saludable de PostgreSQL antes del arranque inicial.
+\item Delega el reinicio del contenedor a Docker, como se observó en B2.
+\end{enumerate}

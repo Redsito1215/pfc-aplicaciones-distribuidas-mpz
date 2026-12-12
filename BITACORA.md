@@ -65,3 +65,13 @@
 
 - La [ejecución de Docker Compose en GitHub Actions](https://github.com/Redsito1215/pfc-aplicaciones-distribuidas-mpz/actions/runs/48818181057) construyó y levantó la revisión d85df7b en un runner Ubuntu. El registro identifica el usuario del runner, el equipo y la hora de Ecuador.
 - PostgreSQL y el servicio de solicitudes alcanzaron su estado saludable. Se comprobó la respuesta de Nginx en /salud, el estado UP del servicio en /actuator/health y la respuesta de Portainer en /api/status. El trabajo finalizó correctamente y detuvo el entorno de prueba.
+
+
+## 12/12/2026 · Referencias, discusión de B3 y verificación local
+
+- Presentes: Angel Zambrano (trabajo individual).
+- Se agregaron seis artículos con DOI verificado en Crossref y se pasó la bibliografía del informe a biblatex con estilo IEEE (docs/referencias-ga-sum-03.bib).
+- Se agregaron al informe la sección de hipótesis previas y la discusión de B3: la hipótesis de mejora con 3 réplicas no se cumplió.
+- Se levantó el sistema desde el repositorio en la máquina de Angel con docker compose up -d --build; la base, el gateway y el servicio quedaron healthy (docs/capturas/angel-compose-ps.png).
+- Problema resuelto: el primer docker compose falló porque Docker Desktop no estaba iniciado.
+- Se usó Claude para buscar y verificar referencias y para revisar la discusión.

@@ -87,3 +87,7 @@ python scripts/generar_diagramas.py
 ```
 
 Editar el modelo del generador para mantener sincronizados el `.drawio` y su PDF.
+
+## Video
+
+Video de respaldo de la practica (5 a 7 minutos, con los tres integrantes): https://youtu.be/IsxWFyLvEVU

@@ -195,19 +195,18 @@ cada una ni qué IP tienen dentro de la red de Docker, y tampoco ve que los
 datos están en un contenedor PostgreSQL aparte, en una red interna. Para él
 todo es un solo sistema: es la transparencia de replicación y de ubicación.
 
-Cuando el servicio se cae y Docker lo levanta solo por
-\texttt{restart: unless-stopped}, hay transparencia de fallos, porque el
-sistema se recupera sin que nadie intervenga. Con una sola réplica es
-parcial: mientras Java arranca (13,7~s en promedio en B2), el cliente
-recibe el 503 del gateway y se da cuenta de que algo pasó.
+En B2, Docker reinició Solicitudes gracias a \texttt{restart: unless-stopped}.
+La recuperación fue automática, pero el fallo fue visible para el cliente.
+Con una réplica, el gateway respondió HTTP 503 en las cinco pruebas y
+el servicio tardó en promedio 13,725~s en volver a responder tras la señal.
 
-Con 3 réplicas eso cambia. Si una se cae, Nginx puede mandar las
-peticiones a las otras dos y el cliente casi no lo nota mientras Docker
-levanta la que falló; este caso no se midió en la práctica. En una sola
-máquina las réplicas no dieron más velocidad, como se vio en B3, pero el
-sistema aguanta mejor que se caiga una. El riesgo que queda es la base:
-las tres réplicas usan la misma \texttt{bd-solicitudes}, así que si esa se
-cae, fallan las tres juntas.
+B3 midió rendimiento al escalar en una sola máquina. Con tres réplicas,
+la media bajó de 601,98 a 287,37 solicitudes por segundo y el promedio
+del percentil 95 de latencia subió de 48,63 a 124,77~ms.
+Para evaluar disponibilidad habría que detener una réplica bajo carga y
+medir cuántas peticiones siguen teniendo éxito a través de Nginx.
+Las tres réplicas dependen de la misma base \texttt{bd-solicitudes}
+y del mismo equipo. Una caída de cualquiera de los dos afecta a las tres.
 
 \section{Conclusiones y reproducción}
 \begin{itemize}

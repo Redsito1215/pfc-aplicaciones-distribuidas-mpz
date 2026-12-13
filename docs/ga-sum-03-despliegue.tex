@@ -43,7 +43,8 @@ conservan los datos de PostgreSQL y la configuración de Portainer.
 
 \clearpage
 \section{Implementación}
-Los fragmentos muestran las líneas relevantes para la construcción y el arranque.
+\begingroup\small
+Se omiten \texttt{EXPOSE} y \texttt{HEALTHCHECK} del Dockerfile y las variables de entorno de Compose.
 
 \subsection{Dockerfile de Solicitudes}
 
@@ -55,6 +56,8 @@ RUN mvn -B -q dependency:go-offline
 COPY src ./src
 RUN mvn -B -q package -DskipTests
 FROM eclipse-temurin:21-jre-alpine
+WORKDIR /app
+RUN addgroup -S app && adduser -S app -G app
 COPY --from=compilacion /app/target/resource-service-2.0.0.jar app.jar
 USER app
 ENTRYPOINT ["java", "-XX:MaxRAMPercentage=75", "-jar", "app.jar"]
@@ -69,6 +72,8 @@ ENTRYPOINT ["java", "-XX:MaxRAMPercentage=75", "-jar", "app.jar"]
 \item Incorpora el código fuente.
 \item Empaqueta el JAR sin ejecutar pruebas durante la construcción de la imagen.
 \item Abre la etapa de ejecución con un JRE 21 sobre Alpine.
+\item Fija \texttt{/app} como directorio de trabajo del JRE.
+\item Crea el grupo y el usuario de sistema \texttt{app}.
 \item Copia solo el JAR compilado al directorio de trabajo de la segunda etapa.
 \item Ejecuta el servicio como el usuario \texttt{app}, creado en esa etapa.
 \item Inicia Java con el JAR y limita el heap al 75~\% de la memoria que reconoce la JVM.
@@ -96,3 +101,4 @@ resource-service:
 \item Espera el estado saludable de PostgreSQL antes del arranque inicial.
 \item Delega el reinicio del contenedor a Docker, como se observó en B2.
 \end{enumerate}
+\endgroup
